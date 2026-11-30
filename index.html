@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI·Поток — демо первого экрана</title>
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Apple-like scroll story: black stage, system type (SF Pro on Apple devices), one idea per screen,
+   colour only from the Ikigai logo and only inside the scene. Glass surfaces for header, sheet and the iPhone CTA. */
+:root{
+  --bg:#000; --ink:#f5f5f7; --grey:#86868b; --grey2:#a1a1a6; --line:rgba(255,255,255,.14);
+  --light:#f5f5f7; --light-ink:#1d1d1f; --light-grey:#6e6e73;
+  --gold:#e9bf6b; --teal:#62cfe0; --violet:#a98bff; --pink:#f17cb6; --orange:#ffa35a;
+  --glass:rgba(30,30,32,.62); --glass-edge:rgba(255,255,255,.16);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+  --ease:cubic-bezier(.25,.1,.25,1); --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 var(--font);letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+
+/* header: transparent over the scene, frosted once you scroll */
+.top{position:fixed;inset:0 0 auto;z-index:30;height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(22px,env(safe-area-inset-right,0px)) 0 max(22px,env(safe-area-inset-left,0px));
+  display:flex;align-items:center;justify-content:space-between;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+.top.solid{background:rgba(0,0,0,.6);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 var(--line)}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.03em}
+.logo span{color:var(--gold)}
+.top nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:30px;font-size:14px}
+.top nav a{color:rgba(245,245,247,.8);transition:color .2s}
+.top nav a:hover{color:#fff}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;border-radius:980px;font-weight:500;
+  transition:transform .3s var(--ease-out),background .3s var(--ease),opacity .3s}
+.pill:active{transform:scale(.96)}
+.pill.sm{font-size:14px;padding:8px 16px}
+.pill.lg{font-size:17px;padding:14px 26px}
+.pill.white{background:var(--ink);color:#000}
+.pill.white:hover{background:#fff}
+.link{color:var(--teal);font-size:17px;display:inline-flex;align-items:center;gap:4px}
+.link:hover{text-decoration:underline}
+.link::after{content:"›";font-size:1.15em;line-height:1}
+
+/* the scroll stage */
+.stage{position:relative;height:560vh}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.chap{position:absolute;inset:auto 0 0;padding:0 max(24px,env(safe-area-inset-left,0px)) calc(9vh + env(safe-area-inset-bottom,0px));
+  display:grid;justify-items:center;text-align:center;gap:14px;pointer-events:none;
+  opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform 1.1s var(--ease-out)}
+.chap.on{opacity:1;transform:none}
+.chap.on .act{pointer-events:auto}
+.chap .step{font-size:17px;font-weight:600;color:var(--gold);letter-spacing:-.01em}
+.chap h1,.chap h2{margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.05;max-width:16ch;text-wrap:balance}
+.chap h1{font-size:clamp(44px,7.2vw,96px)}
+.chap h2{font-size:clamp(38px,5.6vw,72px)}
+.chap p{margin:0;max-width:34em;color:var(--grey2);font-size:clamp(17px,1.6vw,21px);line-height:1.38;text-wrap:pretty}
+.chap .act{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px;margin-top:10px}
+.chap.first{inset:0;align-content:center;padding-top:8vh;padding-bottom:0}
+.roles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:720px;margin-top:6px}
+.role{border:0;cursor:pointer;padding:10px 16px;border-radius:980px;font-size:15px;font-weight:500;color:var(--ink);
+  background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s var(--ease),transform .3s var(--ease-out)}
+.role:hover,.role.hot{background:rgba(255,255,255,.16)}
+.role:active{transform:scale(.96)}
+.role i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.scrollcue{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-size:13px;color:var(--grey);transition:opacity .6s}
+
+/* light section after the scene, Apple-style alternation */
+.light{background:var(--light);color:var(--light-ink);padding:16vh max(24px,6vw) 18vh;display:grid;justify-items:center;text-align:center;gap:18px}
+.light h2{margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.06;font-size:clamp(36px,5vw,64px);max-width:15ch;text-wrap:balance}
+.light p{margin:0;color:var(--light-grey);font-size:clamp(17px,1.6vw,21px);max-width:32em}
+.light .act{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:center;margin-top:8px}
+.light .pill.dark{background:var(--light-ink);color:#fff}
+.light .link{color:#0066cc}
+.light .note{font-size:13px;color:#86868b;margin-top:28px}
+
+/* role sheet: bottom sheet on phones, centred card on wide screens; frosted glass */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:51;left:50%;bottom:0;width:min(100%,520px);transform:translate(-50%,105%);
+  padding:10px 26px calc(28px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;
+  background:var(--glass);-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);
+  box-shadow:inset 0 1px 0 var(--glass-edge),0 -20px 60px rgba(0,0,0,.5);transition:transform .55s var(--ease-out);overscroll-behavior:contain}
+.sheet.on{transform:translate(-50%,0)}
+.grab{width:36px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);margin:0 auto 18px}
+.sheet .x{position:absolute;top:14px;right:16px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.12);cursor:pointer;font-size:14px;line-height:30px}
+.sheet h3{margin:0 0 6px;font-size:28px;letter-spacing:-.03em;display:flex;align-items:center;gap:12px;padding-right:36px}
+.sheet h3 i{width:12px;height:12px;border-radius:50%;flex:none}
+.sheet .lead{margin:0 0 20px;color:var(--grey2);font-size:17px}
+.sheet .row{padding:14px 0;border-top:1px solid var(--line)}
+.sheet .row b{display:block;font-size:13px;font-weight:600;color:var(--grey);margin-bottom:6px;letter-spacing:-.01em}
+.sheet .tags{display:flex;flex-wrap:wrap;gap:6px}
+.sheet .tags span{font-size:14px;padding:6px 11px;border-radius:980px;background:rgba(255,255,255,.08)}
+.sheet .case{font-size:15px;color:var(--ink)}
+@media (min-width:760px){
+  .sheet{bottom:auto;top:50%;border-radius:28px;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:transform .5s var(--ease-out),opacity .35s var(--ease);padding-bottom:26px}
+  .sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .grab{display:none}
+}
+
+/* iPhone: floating glass CTA, like iOS 26 controls */
+.dock{display:none}
+html.ios .dock{display:flex;position:fixed;z-index:40;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom,0px) - 4px));transform:translate(-50%,140%);
+  gap:6px;padding:6px;border-radius:980px;background:rgba(40,40,44,.55);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
+  box-shadow:inset 0 0 0 1px var(--glass-edge),inset 0 1px 0 rgba(255,255,255,.22),0 14px 36px rgba(0,0,0,.45);transition:transform .6s var(--ease-out)}
+html.ios .dock.on{transform:translate(-50%,0)}
+.dock .pill{padding:12px 20px;font-size:16px}
+.dock .ghost{background:transparent;color:var(--ink)}
+html.ios .top nav{display:none}
+
+@media (max-width:980px){.top nav{display:none}}
+@media (max-width:760px){
+  .chap{padding-bottom:calc(7vh + env(safe-area-inset-bottom,0px))}
+  html.ios .chap:not(.first){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .chap .act{gap:18px}
+  .role{font-size:14px;padding:9px 13px}
+}
+@media (prefers-reduced-motion:reduce){.chap,.sheet,.scrim,.dock{transition:none}}
+.nogl .stage{height:auto}.nogl .sticky{height:auto}.nogl canvas{display:none}
+.nogl .chap{position:relative;opacity:1;transform:none;padding:14vh 24px 0}.nogl .chap.first{padding-top:22vh}
+</style>
+<script>/* Apple devices get iOS touches (glass dock, no centred nav) */
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<header class="top" id="top">
+  <a class="logo" href="#">AI<span>·</span>Поток</a>
+  <nav aria-label="Разделы"><a href="#">Как это работает</a><a href="#">Кейсы</a><a href="#">Форматы и цены</a><a href="#">Александр</a></nav>
+  <a class="pill white sm" href="#go">Хочу в поток</a>
+</header>
+
+<section class="stage" id="stage">
+  <div class="sticky">
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <div class="chap first" data-chap="0">
+      <h1>Второй мозг для&nbsp;твоего бизнеса.</h1>
+      <p>Пять недель в небольшой группе. Ты соберёшь систему, которая помнит твоё дело и&nbsp;работает вместе с&nbsp;AI-командой.</p>
+      <div class="act"><a class="pill white lg" href="#go">Хочу в поток</a><a class="link" href="#go">Спросить Эми голосом</a></div>
+    </div>
+    <div class="chap" data-chap="1">
+      <div class="step">Неделя 1</div>
+      <h2>Сначала память.</h2>
+      <p>Заметки, чаты, клиенты и решения собираются в одну систему. Она знает контекст, поэтому утром не нужно объяснять всё заново.</p>
+    </div>
+    <div class="chap" data-chap="2">
+      <div class="step">Недели 2–4</div>
+      <h2>Потом команда.</h2>
+      <p>Шесть AI-помощников берут на себя рутину. Нажми на любого, чтобы узнать, что он делает.</p>
+      <div class="roles act" id="roles"></div>
+    </div>
+    <div class="chap" data-chap="3">
+      <div class="step">Неделя 5</div>
+      <h2>И совет директоров.</h2>
+      <p>Перед важным решением система разбирает его с нескольких сторон на твоих данных. Решаешь всё равно ты.</p>
+      <div class="act"><a class="pill white lg" href="#go">Собрать свою систему</a></div>
+    </div>
+    <div class="scrollcue" id="cue">Прокрути вниз</div>
+  </div>
+</section>
+
+<section class="light" id="go">
+  <h2>Следующая группа собирается сейчас.</h2>
+  <p>Расскажи задачу из своего бизнеса, и мы подберём формат. Ни к чему не обязывает.</p>
+  <div class="act"><a class="pill dark lg" href="#">Хочу в поток</a><a class="link" href="#">Сначала поговорить</a></div>
+  <p class="note">Демо первого экрана. Роли и примеры взяты из кейсов на текущей странице AI-Потока.</p>
+</section>
+
+<div class="dock" id="dock" aria-label="Быстрые действия"><a class="pill ghost" href="#go">Спросить Эми</a><a class="pill white" href="#go">Хочу в поток</a></div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="grab"></div>
+  <button class="x" id="sheetX" aria-label="Закрыть">✕</button>
+  <h3 id="sheetTitle"></h3>
+  <p class="lead" id="sheetLead"></p>
+  <div class="row"><b>Подключается к</b><div class="tags" id="sheetTags"></div></div>
+  <div class="row"><b>Из потоков</b><div class="case" id="sheetCase"></div></div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------- the AI team: only what the current page's cases actually describe ---------- */
+const ROLES = [
+  { name: 'Ассистент в Telegram', color: '#62cfe0', lead: 'Принимает задачи голосом, ставит встречи и утром сам присылает брифинг.', tags: ['Telegram', 'Почта', 'Календарь'], case: 'Риэлтор Александр Дьяченко ставит встречи и задачи голосовыми, утром получает брифинг.' },
+  { name: 'Маркетолог', color: '#a98bff', lead: 'Пишет посты и коммерческие предложения твоим голосом по материалам из системы.', tags: ['Второй мозг', 'Твои тексты', 'База клиентов'], case: 'У эксперта черновик КП и пост готовы через час после созвона, остаётся только поправить.' },
+  { name: 'Финансист', color: '#f17cb6', lead: 'Разбирает расходы и показывает, куда уходят деньги.', tags: ['Выгрузки из банка', 'Таблицы', '1С'], case: 'Владелица салона аренды платьев за вечер нашла 816 000 ₽ в год, которые уходили на рекламу впустую.' },
+  { name: 'Редактор', color: '#ffa35a', lead: 'Доводит черновики до готового текста в твоём стиле.', tags: ['Второй мозг', 'Твой стиль'], case: 'Тексты пишутся твоим голосом: система помнит, как ты говоришь.' },
+  { name: 'Юрист', color: '#62cfe0', lead: 'Готовит договоры и документы по твоим шаблонам.', tags: ['Шаблоны документов', 'Твои файлы'], case: 'Юридические документы, которые риэлтор не любил составлять, теперь делает AI.' },
+  { name: 'Помощник по заявкам', color: '#a98bff', lead: 'Слушает рабочие чаты и приносит тебе заявки.', tags: ['Telegram-чаты'], case: 'В управленческом учёте в 1С помощник слушает 17 чатов. Новый клиент появился ещё во время потока.' },
+];
+
+/* ---------- sheet ---------- */
+const sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim'), rolesEl = document.getElementById('roles');
+let activeRole = -1, hoverRole = -1;
+function openRole(k) {
+  const r = ROLES[k]; activeRole = k;
+  document.getElementById('sheetTitle').innerHTML = `<i style="background:${r.color}"></i>${r.name}`;
+  document.getElementById('sheetLead').textContent = r.lead;
+  document.getElementById('sheetTags').innerHTML = r.tags.map(t => `<span>${t}</span>`).join('');
+  document.getElementById('sheetCase').textContent = r.case;
+  sheet.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => { sheet.classList.add('on'); scrim.classList.add('on'); }));
+  document.getElementById('sheetX').focus({ preventScroll: true });
+  rolesEl.querySelectorAll('.role').forEach((b, i) => b.classList.toggle('hot', i === k));
+}
+function closeRole() {
+  sheet.classList.remove('on'); scrim.classList.remove('on'); activeRole = -1;
+  rolesEl.querySelectorAll('.role').forEach(b => b.classList.remove('hot'));
+  setTimeout(() => { if (!sheet.classList.contains('on')) sheet.hidden = true; }, 550);
+}
+rolesEl.innerHTML = ROLES.map((r, k) => `<button class="role" data-k="${k}"><i style="background:${r.color}"></i>${r.name}</button>`).join('');
+rolesEl.addEventListener('click', e => { const b = e.target.closest('.role'); if (b) openRole(+b.dataset.k); });
+rolesEl.addEventListener('pointerover', e => { const b = e.target.closest('.role'); hoverRole = b ? +b.dataset.k : -1; });
+rolesEl.addEventListener('pointerleave', () => { hoverRole = -1; });
+scrim.addEventListener('click', closeRole);
+document.getElementById('sheetX').addEventListener('click', closeRole);
+addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('on')) closeRole(); });
+// swipe the sheet down to close, like on iPhone
+let sy = null;
+sheet.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
+sheet.addEventListener('touchmove', e => { if (sy === null || innerWidth >= 760) return; const d = Math.max(0, e.touches[0].clientY - sy); sheet.style.transition = 'none'; sheet.style.transform = `translate(-50%, ${d}px)`; }, { passive: true });
+sheet.addEventListener('touchend', e => { const d = e.changedTouches[0].clientY - (sy ?? 0); sheet.style.transition = ''; sheet.style.transform = ''; sy = null; if (d > 90 && innerWidth < 760) closeRole(); });
+
+/* ---------- header, dock ---------- */
+const topBar = document.getElementById('top'), dock = document.getElementById('dock');
+const onScroll = () => { topBar.classList.toggle('solid', scrollY > 30); dock.classList.toggle('on', scrollY > innerHeight * 0.6); };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* ---------- 3D scene ---------- */
+const canvas = document.getElementById('gl');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const portrait = () => innerWidth < innerHeight;
+const small = Math.min(innerWidth, innerHeight) < 700 || matchMedia('(pointer: coarse)').matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+catch { document.documentElement.classList.add('nogl'); document.querySelectorAll('.chap').forEach(c => c.classList.add('on')); throw new Error('no webgl'); }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 1);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+
+const N = small ? 9000 : 18000;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const chaos = new Float32Array(N * 3), brain = new Float32Array(N * 3), table = new Float32Array(N * 3), seed = new Float32Array(N);
+for (let j = 0; j < N; j++) {
+  chaos.set([rnd(-12, 12), rnd(-7, 7), rnd(-10, 2)], j * 3);                 // a wide, calm field
+  const u = Math.random(), v = Math.random(), th = 2 * Math.PI * u, ph = Math.acos(2 * v - 1);
+  const fold = 1 + 0.1 * Math.sin(9 * th + 4 * ph) * Math.sin(11 * ph) + 0.045 * Math.sin(17 * th);
+  const r = 1.7 * fold * (Math.random() < 0.7 ? 1 : Math.pow(Math.random(), 0.45));
+  let x = r * Math.sin(ph) * Math.cos(th) * 0.95, y = r * Math.cos(ph) * 0.84, z = r * Math.sin(ph) * Math.sin(th) * 1.25;
+  y += 0.22 * (1 - Math.min(1, Math.abs(z) / 2)) * (y > 0 ? 1 : 0.4);        // domed top
+  x += Math.sign(x || 1) * 0.14;                                              // gap between hemispheres
+  brain.set([x, y, z], j * 3);
+  if (j % 4 === 0) { const a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1), rr = 0.62 * Math.cbrt(Math.random() * 0.5 + 0.5); table.set([rr * Math.sin(b) * Math.cos(a), 1.0 + rr * Math.cos(b), rr * Math.sin(b) * Math.sin(a)], j * 3); }
+  else { const a = Math.random() * 6.283, rr = Math.random() < 0.25 ? 2.45 + rnd(-0.02, 0.02) : Math.sqrt(rnd(0.12, 1)) * 2.4; table.set([Math.cos(a) * rr, -0.55, Math.sin(a) * rr], j * 3); }
+  seed[j] = Math.random();
+}
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(brain, 3));
+geo.setAttribute('aChaos', new THREE.BufferAttribute(chaos, 3));
+geo.setAttribute('aTable', new THREE.BufferAttribute(table, 3));
+geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
+const uni = {
+  uT: { value: 0 }, uBrain: { value: 0 }, uTable: { value: 0 }, uPix: { value: renderer.getPixelRatio() }, uSize: { value: small ? 22 : 18 },
+  c1: { value: new THREE.Color('#62cfe0') }, c2: { value: new THREE.Color('#a98bff') }, c3: { value: new THREE.Color('#f17cb6') }, c4: { value: new THREE.Color('#ffa35a') }, cGold: { value: new THREE.Color('#e9bf6b') }
+};
+const points = new THREE.Points(geo, new THREE.ShaderMaterial({
+  uniforms: uni, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `
+    attribute vec3 aChaos; attribute vec3 aTable; attribute float aSeed;
+    uniform float uT, uBrain, uTable, uPix, uSize; uniform vec3 c1, c2, c3, c4, cGold;
+    varying vec3 vCol; varying float vA;
+    mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
+    void main(){
+      float s = aSeed;
+      vec3 c = aChaos + 0.25*vec3(sin(uT*.15+s*40.), cos(uT*.12+s*23.), sin(uT*.1+s*61.));
+      vec3 b = position; b.xz = rot(uT*0.08) * b.xz;
+      vec3 t = aTable; t.xz = rot(uT*0.04) * t.xz;
+      float e1 = smoothstep(0.0, 1.0, clamp(uBrain*1.5 - s*0.5, 0.0, 1.0));
+      float e2 = smoothstep(0.0, 1.0, clamp(uTable*1.5 - s*0.5, 0.0, 1.0));
+      vec3 p = mix(mix(c, b, e1), t, e2);
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = uSize * uPix * (0.5 + s*0.8) / -mv.z;
+      float h = fract(atan(position.z, position.x) / 6.28318 + 0.5 + position.y*0.05);
+      vec3 ring = h < .25 ? mix(c1, c2, h*4.) : h < .5 ? mix(c2, c3, (h-.25)*4.) : h < .75 ? mix(c3, c4, (h-.5)*4.) : mix(c4, c1, (h-.75)*4.);
+      vec3 silver = vec3(0.86, 0.87, 0.9);
+      vCol = mix(silver, mix(silver, ring, 0.55), e1);                 // a hint of the Ikigai rings, never neon
+      vCol = mix(vCol, cGold, e2 * step(0.35, aTable.y) * 0.8);
+      vA = mix(0.22, 0.62, e1);
+    }`,
+  fragmentShader: `
+    varying vec3 vCol; varying float vA;
+    void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.15, d); gl_FragColor = vec4(vCol, a * vA); }`
+}));
+scene.add(points);
+
+// the six roles: small clean spheres; one lights up when you hover or open it
+const satGeo = new THREE.SphereGeometry(0.11, 32, 16);
+const sats = ROLES.map((r, k) => {
+  const m = new THREE.Mesh(satGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(r.color).lerp(new THREE.Color('#ffffff'), 0.35), transparent: true, opacity: 0 }));
+  m.userData.k = k; scene.add(m);
+  return { m, inc: (k - 2.5) * 0.2, phase: k / ROLES.length * Math.PI * 2, speed: 0.12 + (k % 3) * 0.03, r: 3.0 + (k % 2) * 0.5 };
+});
+// hairline threads from the brain to each role
+const threads = sats.map(() => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 })); scene.add(l); return l; });
+
+// tap a sphere to open its card (generous 34 px target for fingers)
+canvas.addEventListener('click', e => {
+  let best = -1, bd = 34; const v = new THREE.Vector3();
+  sats.forEach((s, k) => { if (s.m.material.opacity < 0.5) return; v.copy(s.m.position).project(camera); const d = Math.hypot((v.x * 0.5 + 0.5) * innerWidth - e.clientX, (-v.y * 0.5 + 0.5) * innerHeight - e.clientY); if (d < bd) { bd = d; best = k; } });
+  if (best >= 0) openRole(best);
+});
+canvas.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  let hit = false; const v = new THREE.Vector3();
+  sats.forEach(s => { if (s.m.material.opacity < 0.5) return; v.copy(s.m.position).project(camera); if (Math.hypot((v.x * 0.5 + 0.5) * innerWidth - e.clientX, (-v.y * 0.5 + 0.5) * innerHeight - e.clientY) < 34) hit = true; });
+  canvas.style.cursor = hit ? 'pointer' : '';
+});
+
+/* ---------- scroll + render ---------- */
+const stage = document.getElementById('stage'), chaps = [...document.querySelectorAll('.chap')], cue = document.getElementById('cue');
+let target = 0, prog = 0;
+const readScroll = () => { const r = stage.getBoundingClientRect(); target = Math.min(1, Math.max(0, -r.top / (stage.offsetHeight - innerHeight))); };
+addEventListener('scroll', readScroll, { passive: true });
+const mouse = new THREE.Vector2(), look = new THREE.Vector2();
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); });
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = portrait() ? 52 : 38; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize(); readScroll();
+
+const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), core = new THREE.Vector3(), eul = new THREE.Euler();
+const clock = new THREE.Clock(); let T = 0;
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05); if (!reduce) T += dt;
+  prog += (target - prog) * (reduce ? 1 : 1 - Math.pow(0.004, dt));            // soft easing of the scroll
+  const pBrain = ss(0.08, 0.3, prog), pTeam = ss(0.36, 0.56, prog), pTable = ss(0.66, 0.9, prog);
+  uni.uT.value = T; uni.uBrain.value = pBrain; uni.uTable.value = pTable;
+
+  // the scene sits above the text and rises to look down on the table at the end
+  look.lerp(mouse, 1 - Math.pow(0.05, dt));
+  camera.position.set(look.x * 0.5, look.y * 0.3 + pTable * 4.4, (portrait() ? 12.5 : 10.5) - pTable * 1.2);
+  camera.lookAt(0, pTable * 0.1, 0);
+  // keep the object in the upper part of the screen so it never sits under the text
+  const shift = innerHeight * (portrait() ? 0.2 : 0.15) * Math.max(pBrain, 0.0);
+  camera.setViewOffset(innerWidth, innerHeight, 0, shift, innerWidth, innerHeight);
+
+  // roles: leave the brain, orbit slowly, then take seats around the table
+  const R = portrait() ? 0.72 : 1, focus = activeRole >= 0 ? activeRole : hoverRole;
+  core.set(0, pTable * 1.0, 0);
+  sats.forEach((s, k) => {
+    const born = ss(k * 0.06, 0.62 + k * 0.06, pTeam);
+    const a = s.phase + T * s.speed;
+    tmp.set(Math.cos(a) * s.r * R, 0, Math.sin(a) * s.r * R).applyEuler(eul.set(s.inc, 0, s.inc * 0.6)).multiplyScalar(born);
+    const seat = k / sats.length * Math.PI * 2 + T * 0.04;
+    tmp2.set(Math.cos(seat) * 2.95 * R, -0.35, Math.sin(seat) * 2.95 * R);
+    s.m.position.copy(tmp).lerp(tmp2, pTable);
+    const on = Math.max(born, pTable), dim = focus >= 0 && focus !== k ? 0.35 : 1;
+    s.m.material.opacity += (on * dim - s.m.material.opacity) * Math.min(1, dt * 8);
+    const want = (0.5 + 0.5 * on) * (focus === k ? 1.6 : 1); s.m.scale.setScalar(s.m.scale.x + (want - s.m.scale.x) * Math.min(1, dt * 8));
+    const pos = threads[k].geometry.attributes.position; pos.setXYZ(0, core.x, core.y, core.z); pos.setXYZ(1, s.m.position.x, s.m.position.y, s.m.position.z); pos.needsUpdate = true;
+    threads[k].material.opacity = (focus === k ? 0.5 : 0.1) * on;
+  });
+
+  const idx = prog < 0.2 ? 0 : prog < 0.47 ? 1 : prog < 0.75 ? 2 : 3;
+  chaps.forEach((c, k) => c.classList.toggle('on', k === idx));
+  cue.style.opacity = prog < 0.02 ? 1 : 0;
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
