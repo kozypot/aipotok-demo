@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI·Поток — демо первого экрана</title>
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#07080d">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,11 +13,12 @@
 /* Apple-like scroll story: black stage, system type (SF Pro on Apple devices), one idea per screen,
    colour only from the Ikigai logo and only inside the scene. Glass surfaces for header, sheet and the iPhone CTA. */
 :root{
-  --bg:#000; --ink:#f5f5f7; --grey:#86868b; --grey2:#a1a1a6; --line:rgba(255,255,255,.14);
+  --bg:#07080d; --ink:#f5f5f7; --grey:#86868b; --grey2:#a1a1a6; --line:rgba(255,255,255,.14);
   --light:#f5f5f7; --light-ink:#1d1d1f; --light-grey:#6e6e73;
   --gold:#e9bf6b; --teal:#62cfe0; --violet:#a98bff; --pink:#f17cb6; --orange:#ffa35a;
   --glass:rgba(30,30,32,.62); --glass-edge:rgba(255,255,255,.16);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+  --grad:linear-gradient(92deg,#62cfe0 0%,#a98bff 35%,#f17cb6 68%,#ffa35a 100%);
   --ease:cubic-bezier(.25,.1,.25,1); --ease-out:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box}
@@ -30,7 +31,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 /* header: transparent over the scene, frosted once you scroll */
 .top{position:fixed;inset:0 0 auto;z-index:30;height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(22px,env(safe-area-inset-right,0px)) 0 max(22px,env(safe-area-inset-left,0px));
   display:flex;align-items:center;justify-content:space-between;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
-.top.solid{background:rgba(0,0,0,.6);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 var(--line)}
+.top.solid{background:rgba(7,8,13,.62);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 var(--line)}
 .logo{font-weight:700;font-size:19px;letter-spacing:-.03em}
 .logo span{color:var(--gold)}
 .top nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:30px;font-size:14px}
@@ -60,6 +61,7 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
 .chap h1,.chap h2{margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.05;max-width:16ch;text-wrap:balance}
 .chap h1{font-size:clamp(44px,7.2vw,96px)}
 .chap h2{font-size:clamp(38px,5.6vw,72px)}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .chap p{margin:0;max-width:34em;color:var(--grey2);font-size:clamp(17px,1.6vw,21px);line-height:1.38;text-wrap:pretty}
 .chap .act{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px;margin-top:10px}
 .chap.first{inset:0;align-content:center;padding-top:8vh;padding-bottom:0}
@@ -69,6 +71,13 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
 .role:hover,.role.hot{background:rgba(255,255,255,.16)}
 .role:active{transform:scale(.96)}
 .role i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.tag3d{position:absolute;left:0;top:0;z-index:5;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border:0;border-radius:10px;cursor:pointer;
+  font:500 13px/1 var(--font);color:var(--ink);background:rgba(20,20,22,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);opacity:0;pointer-events:none;white-space:nowrap;will-change:transform,opacity;transition:background .2s}
+.tag3d i{width:7px;height:7px;border-radius:50%;flex:none}
+.tag3d.live{pointer-events:auto}
+.tag3d:hover,.tag3d.hot{background:rgba(255,255,255,.18)}
+.drag{position:absolute;left:50%;top:calc(50% + 4vh);transform:translateX(-50%);font-size:13px;color:var(--grey);pointer-events:none;transition:opacity .6s;white-space:nowrap}
 .scrollcue{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-size:13px;color:var(--grey);transition:opacity .6s}
 
 /* light section after the scene, Apple-style alternation */
@@ -141,33 +150,35 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
     <canvas id="gl" aria-hidden="true"></canvas>
 
     <div class="chap first" data-chap="0">
-      <h1>Второй мозг для&nbsp;твоего бизнеса.</h1>
+      <h1><span class="g">Второй мозг</span> для&nbsp;твоего бизнеса.</h1>
       <p>Пять недель в небольшой группе. Ты соберёшь систему, которая помнит твоё дело и&nbsp;работает вместе с&nbsp;AI-командой.</p>
       <div class="act"><a class="pill white lg" href="#go">Хочу в поток</a><a class="link" href="#go">Спросить Эми голосом</a></div>
     </div>
     <div class="chap" data-chap="1">
       <div class="step">Неделя 1</div>
-      <h2>Сначала память.</h2>
+      <h2>Сначала <span class="g">память</span>.</h2>
       <p>Заметки, чаты, клиенты и решения собираются в одну систему. Она знает контекст, поэтому утром не нужно объяснять всё заново.</p>
     </div>
     <div class="chap" data-chap="2">
       <div class="step">Недели 2–4</div>
-      <h2>Потом команда.</h2>
+      <h2>Потом <span class="g">команда</span>.</h2>
       <p>Шесть AI-помощников берут на себя рутину. Нажми на любого, чтобы узнать, что он делает.</p>
       <div class="roles act" id="roles"></div>
     </div>
     <div class="chap" data-chap="3">
       <div class="step">Неделя 5</div>
-      <h2>И совет директоров.</h2>
+      <h2>И <span class="g">совет директоров</span>.</h2>
       <p>Перед важным решением система разбирает его с нескольких сторон на твоих данных. Решаешь всё равно ты.</p>
       <div class="act"><a class="pill white lg" href="#go">Собрать свою систему</a></div>
     </div>
+    <div id="tags3d"></div>
+    <div class="drag" id="drag">Потяни, чтобы покрутить</div>
     <div class="scrollcue" id="cue">Прокрути вниз</div>
   </div>
 </section>
 
 <section class="light" id="go">
-  <h2>Следующая группа собирается сейчас.</h2>
+  <h2>Следующая группа <span class="g">собирается сейчас</span>.</h2>
   <p>Расскажи задачу из своего бизнеса, и мы подберём формат. Ни к чему не обязывает.</p>
   <div class="act"><a class="pill dark lg" href="#">Хочу в поток</a><a class="link" href="#">Сначала поговорить</a></div>
   <p class="note">Демо первого экрана. Роли и примеры взяты из кейсов на текущей странице AI-Потока.</p>
@@ -243,7 +254,7 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
 catch { document.documentElement.classList.add('nogl'); document.querySelectorAll('.chap').forEach(c => c.classList.add('on')); throw new Error('no webgl'); }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setClearColor(0x000000, 1);
+renderer.setClearColor(0x07080d, 1);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
 
@@ -269,14 +280,14 @@ geo.setAttribute('aChaos', new THREE.BufferAttribute(chaos, 3));
 geo.setAttribute('aTable', new THREE.BufferAttribute(table, 3));
 geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
 const uni = {
-  uT: { value: 0 }, uBrain: { value: 0 }, uTable: { value: 0 }, uPix: { value: renderer.getPixelRatio() }, uSize: { value: small ? 22 : 18 },
+  uT: { value: 0 }, uBrain: { value: 0 }, uTable: { value: 0 }, uPix: { value: renderer.getPixelRatio() }, uSize: { value: small ? 24 : 20 }, uAspect: { value: 1 }, uMouse: { value: new THREE.Vector2(9, 9) },
   c1: { value: new THREE.Color('#62cfe0') }, c2: { value: new THREE.Color('#a98bff') }, c3: { value: new THREE.Color('#f17cb6') }, c4: { value: new THREE.Color('#ffa35a') }, cGold: { value: new THREE.Color('#e9bf6b') }
 };
 const points = new THREE.Points(geo, new THREE.ShaderMaterial({
   uniforms: uni, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   vertexShader: `
     attribute vec3 aChaos; attribute vec3 aTable; attribute float aSeed;
-    uniform float uT, uBrain, uTable, uPix, uSize; uniform vec3 c1, c2, c3, c4, cGold;
+    uniform float uT, uBrain, uTable, uPix, uSize, uAspect; uniform vec2 uMouse; uniform vec3 c1, c2, c3, c4, cGold;
     varying vec3 vCol; varying float vA;
     mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
     void main(){
@@ -289,51 +300,80 @@ const points = new THREE.Points(geo, new THREE.ShaderMaterial({
       vec3 p = mix(mix(c, b, e1), t, e2);
       vec4 mv = modelViewMatrix * vec4(p, 1.0);
       gl_Position = projectionMatrix * mv;
-      gl_PointSize = uSize * uPix * (0.5 + s*0.8) / -mv.z;
+      vec2 d = (gl_Position.xy / gl_Position.w - uMouse) * vec2(uAspect, 1.0);
+      float k = smoothstep(0.3, 0.0, length(d)) * (1.0 - 0.7*e1) * (1.0 - e2);      // particles make way for the cursor
+      gl_Position.xy += normalize(d + 1e-4) * k * 0.08 * gl_Position.w / vec2(uAspect, 1.0);
+      gl_PointSize = uSize * uPix * (0.5 + s*0.8) * (1.0 + k*0.6) / -mv.z;
       float h = fract(atan(position.z, position.x) / 6.28318 + 0.5 + position.y*0.05);
       vec3 ring = h < .25 ? mix(c1, c2, h*4.) : h < .5 ? mix(c2, c3, (h-.25)*4.) : h < .75 ? mix(c3, c4, (h-.5)*4.) : mix(c4, c1, (h-.75)*4.);
       vec3 silver = vec3(0.86, 0.87, 0.9);
-      vCol = mix(silver, mix(silver, ring, 0.55), e1);                 // a hint of the Ikigai rings, never neon
+      vCol = mix(silver, mix(silver, ring, 0.85), e1);                 // the brain takes the Ikigai ring colours
       vCol = mix(vCol, cGold, e2 * step(0.35, aTable.y) * 0.8);
-      vA = mix(0.22, 0.62, e1);
+      vA = mix(0.24, 0.85, e1) + k*0.4;
     }`,
   fragmentShader: `
     varying vec3 vCol; varying float vA;
     void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.15, d); gl_FragColor = vec4(vCol, a * vA); }`
 }));
-scene.add(points);
+const world = new THREE.Group(); scene.add(world);
+world.add(points);
 
-// the six roles: small clean spheres; one lights up when you hover or open it
-const satGeo = new THREE.SphereGeometry(0.11, 32, 16);
+// the six agents: bright spheres with a soft glow, born from the brain
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const satGeo = new THREE.SphereGeometry(0.14, 32, 16);
+const tagsEl = document.getElementById('tags3d');
 const sats = ROLES.map((r, k) => {
-  const m = new THREE.Mesh(satGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(r.color).lerp(new THREE.Color('#ffffff'), 0.35), transparent: true, opacity: 0 }));
-  m.userData.k = k; scene.add(m);
-  return { m, inc: (k - 2.5) * 0.2, phase: k / ROLES.length * Math.PI * 2, speed: 0.12 + (k % 3) * 0.03, r: 3.0 + (k % 2) * 0.5 };
+  const col = new THREE.Color(r.color);
+  const m = new THREE.Mesh(satGeo, new THREE.MeshBasicMaterial({ color: col.clone().lerp(new THREE.Color('#ffffff'), 0.25), transparent: true, opacity: 0 }));
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  glow.scale.setScalar(1.1); m.add(glow); world.add(m);
+  const tag = document.createElement('button'); tag.className = 'tag3d'; tag.innerHTML = `<i style="background:${r.color}"></i>${r.name}`;
+  tag.addEventListener('click', () => openRole(k)); tag.addEventListener('pointerenter', () => { hoverRole = k; }); tag.addEventListener('pointerleave', () => { hoverRole = -1; });
+  tagsEl.appendChild(tag);
+  return { m, glow, tag, col, inc: (k - 2.5) * 0.2, phase: k / ROLES.length * Math.PI * 2, speed: 0.14 + (k % 3) * 0.03, r: 3.0 + (k % 2) * 0.5 };
 });
-// hairline threads from the brain to each role
-const threads = sats.map(() => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 })); scene.add(l); return l; });
+// faint orbits
+const orbits = sats.map(s => { const pts = []; for (let a = 0; a <= 128; a++) { const t = a / 128 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(t) * s.r, 0, Math.sin(t) * s.r)); }
+  const l = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 }));
+  l.rotation.set(s.inc, 0, s.inc * 0.6); world.add(l); return l; });
+// data flowing between the brain and each agent, in the agent's colour
+const SN = small ? 420 : 840;
+const sPos = new Float32Array(SN * 3), sCol = new Float32Array(SN * 3), sMeta = Array.from({ length: SN }, (_, k) => ({ sat: k % sats.length, ph: Math.random(), sp: rnd(0.22, 0.45), out: Math.random() < 0.5 }));
+sMeta.forEach((m, k) => { const c = sats[m.sat].col; sCol.set([c.r, c.g, c.b], k * 3); });
+const sGeo = new THREE.BufferGeometry(); sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3)); sGeo.setAttribute('color', new THREE.BufferAttribute(sCol, 3));
+const sMat = new THREE.PointsMaterial({ size: small ? 0.07 : 0.055, vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, map: glowTex });
+world.add(new THREE.Points(sGeo, sMat));
 
-// tap a sphere to open its card (generous 34 px target for fingers)
-canvas.addEventListener('click', e => {
-  let best = -1, bd = 34; const v = new THREE.Vector3();
-  sats.forEach((s, k) => { if (s.m.material.opacity < 0.5) return; v.copy(s.m.position).project(camera); const d = Math.hypot((v.x * 0.5 + 0.5) * innerWidth - e.clientX, (-v.y * 0.5 + 0.5) * innerHeight - e.clientY); if (d < bd) { bd = d; best = k; } });
-  if (best >= 0) openRole(best);
+// drag to spin (finger or mouse), with a little inertia; a tap on an agent opens its card
+let spin = 0, spinV = 0, drag = null, dragged = false;
+canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; dragged = false; });
+addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x;
+  if (!dragged && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) { dragged = true; try { canvas.setPointerCapture(e.pointerId); } catch { } }
+  if (dragged) { spinV = dx * 0.006; spin += spinV; drag.x = e.clientX; }
 });
-canvas.addEventListener('pointermove', e => {
-  if (e.pointerType !== 'mouse') return;
-  let hit = false; const v = new THREE.Vector3();
-  sats.forEach(s => { if (s.m.material.opacity < 0.5) return; v.copy(s.m.position).project(camera); if (Math.hypot((v.x * 0.5 + 0.5) * innerWidth - e.clientX, (-v.y * 0.5 + 0.5) * innerHeight - e.clientY) < 34) hit = true; });
-  canvas.style.cursor = hit ? 'pointer' : '';
+addEventListener('pointerup', e => {
+  if (drag && !dragged) {
+    let best = -1, bd = 36; const v = new THREE.Vector3();
+    sats.forEach((s, k) => { if (s.m.material.opacity < 0.5) return; s.m.getWorldPosition(v).project(camera); const d = Math.hypot((v.x * 0.5 + 0.5) * innerWidth - e.clientX, (-v.y * 0.5 + 0.5) * innerHeight - e.clientY); if (d < bd) { bd = d; best = k; } });
+    if (best >= 0) openRole(best);
+  }
+  drag = null;
 });
+canvas.style.touchAction = 'pan-y';
 
 /* ---------- scroll + render ---------- */
-const stage = document.getElementById('stage'), chaps = [...document.querySelectorAll('.chap')], cue = document.getElementById('cue');
+const stage = document.getElementById('stage'), chaps = [...document.querySelectorAll('.chap')], cue = document.getElementById('cue'), drag_hint = document.getElementById('drag');
 let target = 0, prog = 0;
 const readScroll = () => { const r = stage.getBoundingClientRect(); target = Math.min(1, Math.max(0, -r.top / (stage.offsetHeight - innerHeight))); };
 addEventListener('scroll', readScroll, { passive: true });
 const mouse = new THREE.Vector2(), look = new THREE.Vector2();
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); });
-function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = portrait() ? 52 : 38; camera.updateProjectionMatrix(); }
+const mouseS = new THREE.Vector2(9, 9);
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); mouseS.copy(mouse); } });
+document.addEventListener('pointerleave', () => mouseS.set(9, 9));
+function resize() { renderer.setSize(innerWidth, innerHeight, false); uni.uAspect.value = innerWidth / innerHeight; camera.aspect = innerWidth / innerHeight; camera.fov = portrait() ? 52 : 38; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize(); readScroll();
 
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -344,31 +384,54 @@ function frame() {
   prog += (target - prog) * (reduce ? 1 : 1 - Math.pow(0.004, dt));            // soft easing of the scroll
   const pBrain = ss(0.08, 0.3, prog), pTeam = ss(0.36, 0.56, prog), pTable = ss(0.66, 0.9, prog);
   uni.uT.value = T; uni.uBrain.value = pBrain; uni.uTable.value = pTable;
+  uni.uMouse.value.lerp(mouseS, 1 - Math.pow(0.001, dt));
+  if (!drag) { spinV *= Math.pow(0.04, dt); spin += spinV; }
+  world.rotation.y = spin;
 
   // the scene sits above the text and rises to look down on the table at the end
   look.lerp(mouse, 1 - Math.pow(0.05, dt));
-  camera.position.set(look.x * 0.5, look.y * 0.3 + pTable * 4.4, (portrait() ? 12.5 : 10.5) - pTable * 1.2);
+  camera.position.set(look.x * 0.5, look.y * 0.3 + pTable * 4.4, (portrait() ? 12.5 : 12.8) - pTable * 1.2);
   camera.lookAt(0, pTable * 0.1, 0);
   // keep the object in the upper part of the screen so it never sits under the text
-  const shift = innerHeight * (portrait() ? 0.2 : 0.15) * Math.max(pBrain, 0.0);
+  const shift = innerHeight * (portrait() ? 0.2 : 0.17) * Math.max(pBrain, 0.0);
   camera.setViewOffset(innerWidth, innerHeight, 0, shift, innerWidth, innerHeight);
 
-  // roles: leave the brain, orbit slowly, then take seats around the table
+  // agents: leave the brain, orbit, then take seats around the table
   const R = portrait() ? 0.72 : 1, focus = activeRole >= 0 ? activeRole : hoverRole;
   core.set(0, pTable * 1.0, 0);
+  const v = tmp2;
   sats.forEach((s, k) => {
     const born = ss(k * 0.06, 0.62 + k * 0.06, pTeam);
     const a = s.phase + T * s.speed;
     tmp.set(Math.cos(a) * s.r * R, 0, Math.sin(a) * s.r * R).applyEuler(eul.set(s.inc, 0, s.inc * 0.6)).multiplyScalar(born);
     const seat = k / sats.length * Math.PI * 2 + T * 0.04;
-    tmp2.set(Math.cos(seat) * 2.95 * R, -0.35, Math.sin(seat) * 2.95 * R);
-    s.m.position.copy(tmp).lerp(tmp2, pTable);
+    s.m.position.copy(tmp).lerp(v.set(Math.cos(seat) * 2.95 * R, -0.35, Math.sin(seat) * 2.95 * R), pTable);
     const on = Math.max(born, pTable), dim = focus >= 0 && focus !== k ? 0.35 : 1;
     s.m.material.opacity += (on * dim - s.m.material.opacity) * Math.min(1, dt * 8);
-    const want = (0.5 + 0.5 * on) * (focus === k ? 1.6 : 1); s.m.scale.setScalar(s.m.scale.x + (want - s.m.scale.x) * Math.min(1, dt * 8));
-    const pos = threads[k].geometry.attributes.position; pos.setXYZ(0, core.x, core.y, core.z); pos.setXYZ(1, s.m.position.x, s.m.position.y, s.m.position.z); pos.needsUpdate = true;
-    threads[k].material.opacity = (focus === k ? 0.5 : 0.1) * on;
+    s.glow.material.opacity = s.m.material.opacity * (focus === k ? 1 : 0.6);
+    const want = (0.5 + 0.5 * on) * (focus === k ? 1.5 : 1); s.m.scale.setScalar(s.m.scale.x + (want - s.m.scale.x) * Math.min(1, dt * 8));
+    orbits[k].scale.setScalar(R); orbits[k].material.opacity = 0.07 * pTeam * (1 - pTable);
+    // label beside the sphere, kept on screen
+    s.m.getWorldPosition(v).project(camera);
+    const vis = on > 0.7 && v.z < 1 ? (on - 0.7) / 0.3 * dim : 0;
+    const w = s.tag.offsetWidth / 2 + 10, x = Math.min(innerWidth - w, Math.max(w, (v.x * 0.5 + 0.5) * innerWidth)), y = (-v.y * 0.5 + 0.5) * innerHeight;
+    s.tag.style.transform = `translate(${x}px,${y}px) translate(-50%,-150%)`;
+    s.tag.style.opacity = vis.toFixed(2); s.tag.classList.toggle('live', vis > 0.5); s.tag.classList.toggle('hot', focus === k);
   });
+  // data streams along arcs between the core and each agent
+  const sv = pTeam * (1 - pTable * 0.4);
+  sMat.opacity = 0.9 * sv;
+  if (sv > 0.01) {
+    sMeta.forEach((m, k) => {
+      m.ph = (m.ph + dt * m.sp) % 1; const t = m.out ? m.ph : 1 - m.ph, sp = sats[m.sat].m.position, u = 1 - t;
+      const mx = (core.x + sp.x) / 2, my = (core.y + sp.y) / 2 + 0.7, mz = (core.z + sp.z) / 2;
+      sPos[k * 3] = u * u * core.x + 2 * u * t * mx + t * t * sp.x;
+      sPos[k * 3 + 1] = u * u * core.y + 2 * u * t * my + t * t * sp.y;
+      sPos[k * 3 + 2] = u * u * core.z + 2 * u * t * mz + t * t * sp.z;
+    });
+    sGeo.attributes.position.needsUpdate = true;
+  }
+  drag_hint.style.opacity = pBrain > 0.6 && pTeam < 0.05 && spin === 0 ? 1 : 0;
 
   const idx = prog < 0.2 ? 0 : prog < 0.47 ? 1 : prog < 0.75 ? 2 : 3;
   chaps.forEach((c, k) => c.classList.toggle('on', k === idx));
