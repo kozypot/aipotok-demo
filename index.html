@@ -181,8 +181,7 @@ html.ios .top nav{display:none}
 .nums{padding-top:120px;padding-bottom:110px}
 .nums .lead{margin-bottom:40px;color:var(--grey)}
 .numgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.num b{display:block;font-size:clamp(44px,5.4vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
-.num:nth-child(1) b{color:var(--teal)}.num:nth-child(2) b{color:var(--violet)}.num:nth-child(3) b{color:var(--pink)}.num:nth-child(4) b{color:var(--orange)}
+.num b{display:block;font-size:clamp(44px,5.4vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
 .num span{display:block;margin-top:10px;font-size:16px;color:var(--grey2);max-width:16ch}
 .num:nth-child(2){transition-delay:.08s}.num:nth-child(3){transition-delay:.16s}.num:nth-child(4){transition-delay:.24s}
 
@@ -242,7 +241,7 @@ html.ios .top nav{display:none}
 /* cases */
 .casegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
 .case{background:#fff;border-radius:28px;padding:30px 28px;display:grid;gap:10px;align-content:start;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px -18px rgba(0,0,0,.18)}
-.case b{font-size:clamp(30px,3.2vw,40px);letter-spacing:-.035em;line-height:1.05;color:var(--light-ink)}
+.case b{font-size:clamp(30px,3.2vw,40px);letter-spacing:-.035em;line-height:1.05;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .case p{margin:0;font-size:16px;line-height:1.45;color:#424245}
 .case span{font-size:13px;color:#86868b;margin-top:6px}
 .quote{margin:56px auto 22px;max-width:760px;text-align:center}
@@ -306,6 +305,34 @@ html.ios .top nav{display:none}
 .foot .demo{margin:18px 0 0;color:#5c5c63}
 @media (min-width:980px){.foot{padding-bottom:40px}}
 
+/* hover highlight (Mac trackpad / mouse) */
+.hl{position:relative;isolation:isolate;transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out),opacity 1s var(--ease)}
+.hl::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s var(--ease);
+  background:radial-gradient(320px circle at var(--hx,50%) var(--hy,50%),rgba(169,139,255,.14),transparent 65%)}
+.sec.dark .hl::before{background:radial-gradient(320px circle at var(--hx,50%) var(--hy,50%),rgba(255,255,255,.08),transparent 65%)}
+.hl:hover{transform:translateY(-4px)}
+.hl:hover::before{opacity:1}
+.sec.light .hl:hover{box-shadow:0 1px 2px rgba(0,0,0,.04),0 24px 60px -22px rgba(60,40,120,.3)}
+.js .rv.hl.in:hover{transform:translateY(-4px)}
+/* big Mac displays: a little more room */
+@media (min-width:1600px){.wrap{max-width:1200px}.sec h2{font-size:72px}.chap h1{font-size:104px}}
+/* 27-inch iMac / Studio Display: scale the whole type system up so the page fills the screen like a keynote */
+@media (min-width:2000px){
+  .wrap{max-width:1500px}.wrap.narrow{max-width:1000px}
+  .top{height:72px}.logo{font-size:23px}.logo .mark{width:36px;height:36px}.top nav{font-size:16px;gap:38px}.pill.sm{font-size:16px;padding:10px 20px}
+  .chap h1{font-size:136px}.chap h2{font-size:100px}.chap p{font-size:26px}.chap .step{font-size:18px}.pill.lg{font-size:20px;padding:17px 32px}.link{font-size:20px}
+  .sec h2{font-size:92px}.sec .lead{font-size:28px}.split .txt p{font-size:24px}
+  .num b{font-size:104px}.num span{font-size:20px}
+  .card,.case{padding:40px 36px}.card h3{font-size:28px}.card dd,.case p{font-size:20px}.card dt{font-size:15px}.case b{font-size:54px}.case span{font-size:15px}
+  .weeks li{grid-template-columns:120px 1fr;padding:34px 0}.weeks h3{font-size:30px}.weeks p{font-size:21px}.weeks .n{font-size:18px}
+  .quote blockquote{font-size:38px}.mission{font-size:28px}
+  .phone{width:400px}.msg{font-size:16px}.ph-chat{min-height:500px}
+  .polas img{width:330px}
+  .plan{padding:38px 30px 32px}.plan h3{font-size:26px}.plan p,.plan ul{font-size:18px}.plan .price{font-size:38px}
+  .trust h3{font-size:24px}.trust p{font-size:18px}
+  .qa summary{font-size:24px;padding:28px 0}.qa details p{font-size:20px}
+  .foot{font-size:15px}
+}
 @media (max-width:980px){
   .numgrid{grid-template-columns:repeat(2,1fr);gap:34px 20px}
   .cards3,.casegrid{grid-template-columns:1fr 1fr}
@@ -351,18 +378,18 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
     </div>
     <div class="chap" data-chap="1">
       <div class="step">Неделя 1</div>
-      <h2><span class="gr">Сначала</span> память.</h2>
+      <h2>Сначала <span class="g">память</span>.</h2>
       <p>Заметки, чаты, клиенты и решения собираются в одну систему. Она знает контекст, поэтому утром не нужно объяснять всё заново.</p>
     </div>
     <div class="chap" data-chap="2">
       <div class="step">Недели 2–4</div>
-      <h2><span class="gr">Потом</span> команда.</h2>
+      <h2>Потом <span class="g">команда</span>.</h2>
       <p>Шесть AI-помощников берут на себя рутину. Нажми на любого из них, чтобы узнать, что он делает.</p>
       <div class="roles act" id="roles"></div>
     </div>
     <div class="chap" data-chap="3">
       <div class="step">Неделя 5</div>
-      <h2><span class="gr">И</span> совет директоров.</h2>
+      <h2>И <span class="g">совет директоров</span>.</h2>
       <p>Перед важным решением система разбирает его с нескольких сторон на твоих данных. Решаешь всё равно ты.</p>
       <div class="act"><a class="pill white lg" href="#prices">Собрать свою систему</a></div>
     </div>
@@ -388,7 +415,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 <section class="sec dark product">
   <div class="wrap split">
     <div class="txt">
-      <h2 class="rv">Утро начинается <span class="gr">со&nbsp;сводки</span>.</h2>
+      <h2 class="rv">Утро начинается <span class="g">со&nbsp;сводки</span>.</h2>
       <p class="rv">Ассистент в Telegram сам присылает брифинг: встречи, новые заявки и черновики, которые ждут проверки. Задачи ему можно давать голосом, пока ты за рулём или между встречами.</p>
       <p class="small rv">Пример экрана. Настоящие скриншоты возьмём из системы Александра.</p>
     </div>
@@ -405,7 +432,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec light who">
   <div class="wrap">
-    <h2 class="rv">Для тех, кто ведёт <span class="gr">своё дело</span>.</h2>
+    <h2 class="rv">Для тех, кто ведёт <span class="g">своё дело</span>.</h2>
     <p class="lead rv">В основном здесь не программисты: собственники, эксперты и руководители.</p>
     <div class="cards3">
       <article class="card rv"><h3>Собственник бизнеса</h3>
@@ -423,7 +450,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec dark program" id="how">
   <div class="wrap">
-    <h2 class="rv">Пять недель, <span class="gr">по слою в неделю</span>.</h2>
+    <h2 class="rv">Пять недель, <span class="g">по слою в неделю</span>.</h2>
     <p class="lead rv">Встреча раз в неделю, два часа. Между встречами 3–5 часов своей работы в удобное время. Все встречи в записи.</p>
     <ol class="weeks">
       <li class="rv"><span class="n">00</span><div><h3>До старта</h3><p>Две встречи: общая концепция и техническая настройка. Техэксперт на связи, семь коротких видео.</p><p class="res">Всё установлено, AI видит твои файлы.</p></div></li>
@@ -438,7 +465,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec light cases" id="cases">
   <div class="wrap">
-    <h2 class="rv">Что получилось <span class="gr">у выпускников</span>.</h2>
+    <h2 class="rv">Что получилось <span class="g">у выпускников</span>.</h2>
     <div class="casegrid">
       <article class="case rv"><b>816 000 ₽</b><p>в год нашла за один вечер аудита. Столько уходило на рекламу впустую.</p><span>Марианна Рассказчикова · салон аренды платьев · Поток 2</span></article>
       <article class="case rv"><b>31 инструмент</b><p>за месяц. Студия пятый месяц подряд в прибыли.</p><span>Ольга Белинская · сеть женских студий фитнеса · Поток 2</span></article>
@@ -456,7 +483,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
   <div class="wrap split">
     <img class="portrait rv" src="img/alexandr.webp" alt="Александр Кузнецов" width="900" height="583" loading="lazy">
     <div class="txt">
-      <h2 class="rv">Александр Кузнецов.</h2>
+      <h2 class="rv">Александр <span class="g">Кузнецов</span>.</h2>
       <p class="rv">Предприниматель с 2013 года. Начинал в небольшом городе с контакт-центра InteractiveCenter и вырастил команду больше 250 человек. Тринадцать лет без отдела продаж: клиенты приходили по рекомендации.</p>
       <p class="rv">С апреля 2026 года собирает себе цифровую команду. Сам, без программирования. Сейчас в ней больше 130 агентов, и они ведут оба его бизнеса. На встречах открыт его рабочий экран, слайдов нет.</p>
       <blockquote class="mission rv">Человеку нужен человек. ИИ берёт на себя рутину, чтобы оставалось время на любимое дело и своих людей.</blockquote>
@@ -468,7 +495,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec light people">
   <div class="wrap">
-    <h2 class="rv">Икигай сводит <span class="gr">с сильными людьми</span>.</h2>
+    <h2 class="rv">Икигай сводит <span class="g">с сильными людьми</span>.</h2>
     <p class="lead rv">Сообщество, которое Александр собрал с мая 2025 года. Завтраки, встречи и знакомства с теми, кто строит большие компании.</p>
   </div>
   <div class="polas rv" tabindex="0" aria-label="Фото со встреч">
@@ -483,7 +510,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec dark prices" id="prices">
   <div class="wrap">
-    <h2 class="rv">Выбери <span class="gr">формат</span>.</h2>
+    <h2 class="rv">Выбери <span class="g">формат</span>.</h2>
     <p class="lead rv">Даты старта пока нет. Откликнись, и мы напишем тебе первому, когда соберём группу.</p>
     <div class="plans">
       <article class="plan rv"><h3>Сам, в своём темпе</h3><p>Видеомодули и пошаговые материалы: техническая настройка и второй мозг.</p><ul><li>Доступ к платформе на 6 месяцев</li><li>Без группы и живых встреч</li></ul><b class="price">60 000 ₽</b><a class="pill ghostline" href="#go">Откликнуться</a></article>
@@ -502,7 +529,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec light faq">
   <div class="wrap narrow">
-    <h2 class="rv">Вопросы <span class="gr">до отклика</span>.</h2>
+    <h2 class="rv">Вопросы <span class="g">до отклика</span>.</h2>
     <div class="qa">
       <details class="rv"><summary>Я совсем не технарь. Получится?</summary><p>Сюда приходят собственники и эксперты, разработчиков почти нет. Техстарт делаем вместе с техэкспертом, код пишет AI. От тебя нужно понимать своё дело и уметь сказать, что нужно. Честно: первую неделю бывает непонятно, понимание обычно приходит на третьей.</p></details>
       <details class="rv"><summary>А если заблокируют сервис или аккаунт?</summary><p>Система живёт у тебя в двух местах: на компьютере и на твоём сервере, плюс резервная копия каждую ночь. Модель можно заменить: подключаешь другую и работаешь дальше на своих же файлах.</p></details>
@@ -519,7 +546,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec dark final" id="go">
   <div class="wrap narrow center">
-    <h2 class="rv">Откликнись, и Александр <span class="gr">напишет первым</span>.</h2>
+    <h2 class="rv">Откликнись, и Александр <span class="g">напишет первым</span>.</h2>
     <p class="lead rv">Отклик ни к чему не обязывает. Расскажешь задачу, подберём формат, дальше решаешь ты.</p>
     <div class="act rv"><a class="pill white lg" href="#prices">Хочу в поток</a><a class="link" href="#prices">Сначала поговорить</a></div>
   </div>
@@ -722,6 +749,19 @@ addEventListener('pointerup', e => {
   drag = null;
 });
 canvas.style.touchAction = 'pan-y';
+// Mac trackpad: a two-finger horizontal swipe spins the brain (and doesn't trigger «back»); vertical swipes still scroll the page
+canvas.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 1) return;
+  e.preventDefault();
+  const d = (e.deltaMode === 1 ? e.deltaX * 16 : e.deltaX);
+  target3 -= d * 0.0035; targetV = Math.max(-3, Math.min(3, targetV * 0.6 - d * 0.02)); userSpun = true;
+}, { passive: false });
+// keyboard: ← → spin it while the scene is on screen
+addEventListener('keydown', e => {
+  if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.target.closest('input,textarea') || sheet.classList.contains('on')) return;
+  const r = stage.getBoundingClientRect(); if (r.bottom < innerHeight * 0.5 || r.top > 0) return;
+  targetV += e.key === 'ArrowLeft' ? 1.4 : -1.4; userSpun = true;
+});
 
 /* ---------- scroll + render ---------- */
 const stage = document.getElementById('stage'), chaps = [...document.querySelectorAll('.chap')], cue = document.getElementById('cue'), drag_hint = document.getElementById('drag');
@@ -815,6 +855,14 @@ requestAnimationFrame(frame);
 })();
 </script>
 <script>
+/* cards: a soft highlight follows the cursor, the card lifts a little */
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  document.querySelectorAll('.case,.plan,.card,.trust > div').forEach(function(c){
+    c.classList.add('hl');
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(); c.style.setProperty('--hx',(e.clientX-r.left)+'px'); c.style.setProperty('--hy',(e.clientY-r.top)+'px');});
+  });
+})();
 /* phone spotlight: follows the mouse with a soft lag */
 (function(){
   var ph=document.getElementById('phone'); if(!ph||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
