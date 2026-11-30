@@ -242,7 +242,11 @@ html.ios body.sheet-open .dock{transform:translate(-50%,140%)}
 /* cases */
 .casegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
 .case{background:#fff;border-radius:28px;padding:30px 28px;display:grid;gap:10px;align-content:start;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px -18px rgba(0,0,0,.18)}
-.case b{font-size:clamp(30px,3.2vw,40px);letter-spacing:-.035em;line-height:1.05;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.case b{font-size:clamp(30px,3.2vw,40px);letter-spacing:-.035em;line-height:1.05;color:var(--light-ink)}
+/* one logo colour per card: a thin bar along the top edge */
+.case{position:relative;overflow:hidden}
+.case::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c,var(--violet))}
+.casegrid .case:nth-child(4n+1){--c:var(--teal)}.casegrid .case:nth-child(4n+2){--c:var(--violet)}.casegrid .case:nth-child(4n+3){--c:var(--pink)}.casegrid .case:nth-child(4n+4){--c:var(--orange)}
 .case p{margin:0;font-size:16px;line-height:1.45;color:#424245}
 .case span{font-size:13px;color:#86868b;margin-top:6px}
 .quote{margin:56px auto 22px;max-width:760px;text-align:center}
