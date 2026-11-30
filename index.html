@@ -81,7 +81,11 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
   opacity:0;pointer-events:none;white-space:nowrap;will-change:transform,opacity;transition:color .2s}
 .tag3d.live{pointer-events:auto}
 .tag3d:hover,.tag3d.hot{color:#fff}
-.drag{position:absolute;left:50%;top:calc(50% + 4vh);transform:translateX(-50%);font-size:13px;color:var(--grey);pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.drag{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:2px;pointer-events:none;opacity:0;transition:opacity .8s var(--ease);will-change:transform}
+.drag svg{width:170px;height:34px;overflow:visible}
+.drag .arc{fill:none;stroke:rgba(245,245,247,.22);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.drag .tip{fill:rgba(245,245,247,.75)}
+.drag span{font-size:12px;letter-spacing:.02em;color:rgba(245,245,247,.38)}
 .scrollcue{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;justify-items:center;gap:8px;
   font-size:13px;color:var(--grey);transition:opacity .6s}
 .scrollcue svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;animation:fadecue 2.6s var(--ease) infinite}
@@ -191,7 +195,8 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
       <div class="act"><a class="pill white lg" href="#go">Собрать свою систему</a></div>
     </div>
     <div id="tags3d"></div>
-    <div class="drag" id="drag">Потяни, чтобы покрутить</div>
+    <div class="drag" id="drag" aria-hidden="true"><svg viewBox="0 0 170 34"><path id="arcPath" class="arc" d="M12 8 Q85 40 158 8"/><path class="arc" d="M18 3 L12 8 L19 12M152 3 L158 8 L151 12"/>
+      <circle class="tip" r="3"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0.2;0.8;0.2" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"><mpath href="#arcPath"/></animateMotion></circle></svg><span>покрути</span></div>
     <div class="scrollcue" id="cue">Тяни<svg viewBox="0 0 16 30" width="16" height="30" aria-hidden="true"><path class="ln" d="M8 2v24"/><path class="hd" d="M2 20l6 6 6-6"/></svg></div>
   </div>
 </section>
@@ -365,13 +370,13 @@ const sMat = new THREE.PointsMaterial({ size: small ? 0.07 : 0.055, vertexColors
 world.add(new THREE.Points(sGeo, sMat));
 
 // drag to spin (finger or mouse), with a little inertia; a tap on an agent opens its card
-let spin = 0, spinV = 0, drag = null, dragged = false;
+let spin = 0, spinV = 0, drag = null, dragged = false, userSpun = false, teaseT = -1;
 canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; dragged = false; });
 addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
   const dx = e.clientX - drag.x;
   if (!dragged && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) { dragged = true; try { canvas.setPointerCapture(e.pointerId); } catch { } }
-  if (dragged) { spinV = dx * 0.006; spin += spinV; drag.x = e.clientX; }
+  if (dragged) { spinV = dx * 0.006; spin += spinV; drag.x = e.clientX; userSpun = true; }
 });
 addEventListener('pointerup', e => {
   if (drag && !dragged) {
@@ -405,7 +410,9 @@ function frame() {
   uni.uT.value = T; uni.uBrain.value = pBrain; uni.uTable.value = pTable;
   uni.uMouse.value.lerp(mouseS, 1 - Math.pow(0.001, dt));
   if (!drag) { spinV *= Math.pow(0.04, dt); spin += spinV; }
-  world.rotation.y = spin;
+  if (pBrain > 0.95 && teaseT < 0 && !userSpun) teaseT = 0;
+  let tease = 0; if (teaseT >= 0 && teaseT < 2.2) { teaseT += dt; tease = 0.42 * Math.sin(Math.PI * 2 * Math.min(1, teaseT / 2.2)) * (1 - teaseT / 2.2 * 0.3); }
+  world.rotation.y = spin + tease;
 
   // the scene sits above the text and rises to look down on the table at the end
   look.lerp(mouse, 1 - Math.pow(0.05, dt));
@@ -450,7 +457,10 @@ function frame() {
     });
     sGeo.attributes.position.needsUpdate = true;
   }
-  drag_hint.style.opacity = pBrain > 0.6 && pTeam < 0.05 && spin === 0 ? 1 : 0;
+  // hint sits just under the brain
+  tmp.set(0, -2.15, 0).project(camera);
+  drag_hint.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * innerWidth}px, ${(-tmp.y * 0.5 + 0.5) * innerHeight}px) translate(-50%, 0)`;
+  drag_hint.style.opacity = !userSpun && pBrain > 0.8 && pTeam < 0.05 ? 1 : 0;
 
   const idx = prog < 0.2 ? 0 : prog < 0.47 ? 1 : prog < 0.75 ? 2 : 3;
   chaps.forEach((c, k) => c.classList.toggle('on', k === idx));
