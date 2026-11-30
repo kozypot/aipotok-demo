@@ -86,6 +86,7 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
   background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s var(--ease),transform .3s var(--ease-out)}
 .role:hover,.role.hot{background:rgba(255,255,255,.16)}
 .role:active{transform:scale(.96)}
+@media (pointer:coarse){.role{min-height:42px}.foot a{display:inline-block;padding:10px 0}.top nav a{padding:12px 0}}
 .role i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
 .tag3d{position:absolute;left:0;top:0;z-index:5;padding:10px 12px;border:0;background:none;cursor:pointer;
   font:500 14px/1 var(--font);letter-spacing:-.01em;color:rgba(245,245,247,.82);text-shadow:0 1px 10px rgba(0,0,0,.9);
@@ -124,7 +125,7 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
 .sheet .row b{display:block;font-size:13px;font-weight:600;color:var(--grey);margin-bottom:6px;letter-spacing:-.01em}
 .sheet .tags{display:flex;flex-wrap:wrap;gap:6px}
 .sheet .tags span{font-size:14px;padding:6px 11px;border-radius:980px;background:rgba(255,255,255,.08)}
-.sheet .case{font-size:15px;color:var(--ink)}
+.sheet .scase{font-size:15px;line-height:1.45;color:var(--ink)}
 @media (min-width:760px){
   .sheet{bottom:auto;top:50%;border-radius:28px;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:transform .5s var(--ease-out),opacity .35s var(--ease);padding-bottom:26px}
   .sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
@@ -137,9 +138,9 @@ html.ios .dock{display:flex;position:fixed;z-index:40;left:50%;bottom:max(14px,c
   gap:6px;padding:6px;border-radius:980px;background:rgba(40,40,44,.55);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
   box-shadow:inset 0 0 0 1px var(--glass-edge),inset 0 1px 0 rgba(255,255,255,.22),0 14px 36px rgba(0,0,0,.45);transition:transform .6s var(--ease-out)}
 html.ios .dock.on{transform:translate(-50%,0)}
+html.ios body.sheet-open .dock{transform:translate(-50%,140%)}
 .dock .pill{padding:12px 20px;font-size:16px;white-space:nowrap}
 .dock .ghost{background:transparent;color:var(--ink)}
-html.ios .top nav{display:none}
 
 @media (max-width:980px){.top nav{display:none}}
 @media (max-width:760px){
@@ -153,7 +154,7 @@ html.ios .top nav{display:none}
 .nogl .chap{position:relative;opacity:1;transform:none;padding:14vh 24px 0}.nogl .chap.first{padding-top:22vh}
 
 /* ================= page sections: dark / light alternation, one idea per block ================= */
-.sec{position:relative;padding:clamp(96px,14vh,160px) max(24px,env(safe-area-inset-right,0px)) clamp(96px,14vh,160px) max(24px,env(safe-area-inset-left,0px))}
+.sec{overflow:hidden;overflow:clip;position:relative;padding:clamp(96px,14vh,160px) max(24px,env(safe-area-inset-right,0px)) clamp(96px,14vh,160px) max(24px,env(safe-area-inset-left,0px))}
 .sec.dark{background:var(--bg);color:var(--ink)}
 .sec.light{background:var(--light);color:var(--light-ink)}
 .wrap{max-width:1080px;margin:0 auto}
@@ -371,7 +372,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
   <div class="sticky">
     <canvas id="gl" aria-hidden="true"></canvas>
 
-    <div class="chap first" data-chap="0">
+    <div class="chap first on" data-chap="0">
       <h1>Второй мозг для&nbsp;твоего <span class="g">бизнеса</span>.</h1>
       <p>Пять недель в небольшой группе. Ты соберёшь систему, которая помнит твоё дело и&nbsp;работает вместе с&nbsp;AI-командой.</p>
       <div class="act"><a class="pill white lg" href="#prices">Хочу в поток</a><a class="link" href="#go">Спросить Эми голосом</a></div>
@@ -569,7 +570,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
   <h3 id="sheetTitle"></h3>
   <p class="lead" id="sheetLead"></p>
   <div class="row"><b>Подключается к</b><div class="tags" id="sheetTags"></div></div>
-  <div class="row"><b>Из потоков</b><div class="case" id="sheetCase"></div></div>
+  <div class="row"><b>Из потоков</b><div class="scase" id="sheetCase"></div></div>
 </div>
 
 <script type="module">
@@ -594,12 +595,12 @@ function openRole(k) {
   document.getElementById('sheetLead').textContent = r.lead;
   document.getElementById('sheetTags').innerHTML = r.tags.map(t => `<span>${t}</span>`).join('');
   document.getElementById('sheetCase').textContent = r.case;
-  sheet.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => { sheet.classList.add('on'); scrim.classList.add('on'); }));
+  sheet.hidden = false; document.body.classList.add('sheet-open'); requestAnimationFrame(() => requestAnimationFrame(() => { sheet.classList.add('on'); scrim.classList.add('on'); }));
   document.getElementById('sheetX').focus({ preventScroll: true });
   rolesEl.querySelectorAll('.role').forEach((b, i) => b.classList.toggle('hot', i === k));
 }
 function closeRole() {
-  sheet.classList.remove('on'); scrim.classList.remove('on'); activeRole = -1;
+  sheet.classList.remove('on'); scrim.classList.remove('on'); document.body.classList.remove('sheet-open'); activeRole = -1;
   rolesEl.querySelectorAll('.role').forEach(b => b.classList.remove('hot'));
   setTimeout(() => { if (!sheet.classList.contains('on')) sheet.hidden = true; }, 550);
 }
@@ -792,10 +793,11 @@ function frame() {
 
   // the scene sits above the text and rises to look down on the table at the end
   look.lerp(mouse, 1 - Math.pow(0.05, dt));
-  camera.position.set(look.x * 0.5, look.y * 0.3 + pTable * 4.4, (portrait() ? 12.5 : 12.8) - pTable * 1.2);
+  const shortP = portrait() && innerHeight < 760;
+  camera.position.set(look.x * 0.5, look.y * 0.3 + pTable * 4.4, (portrait() ? (shortP ? 15.5 : 12.5) : 12.8) - pTable * 1.2);
   camera.lookAt(0, pTable * 0.1, 0);
   // keep the object in the upper part of the screen so it never sits under the text
-  const shift = innerHeight * (portrait() ? 0.2 : 0.17) * Math.max(pBrain, 0.0);
+  const shift = innerHeight * (portrait() ? (innerHeight < 760 ? 0.24 : 0.2) : 0.17) * Math.max(pBrain, 0.0);
   camera.setViewOffset(innerWidth, innerHeight, 0, shift, innerWidth, innerHeight);
 
   // agents: leave the brain, orbit, then take seats around the table
