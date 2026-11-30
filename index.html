@@ -6,6 +6,7 @@
 <title>AI·Поток — демо первого экрана</title>
 <meta name="theme-color" content="#07080d">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,7 +33,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .top{position:fixed;inset:0 0 auto;z-index:30;height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(22px,env(safe-area-inset-right,0px)) 0 max(22px,env(safe-area-inset-left,0px));
   display:flex;align-items:center;justify-content:space-between;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
 .top.solid{background:rgba(7,8,13,.62);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 var(--line)}
-.logo{font-weight:700;font-size:19px;letter-spacing:-.03em}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:19px;letter-spacing:-.03em}
+.logo .mark{width:30px;height:30px;flex:none}
+.logo .word{font-weight:700}
 .logo span{color:var(--gold)}
 .top nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:30px;font-size:14px}
 .top nav a{color:rgba(245,245,247,.8);transition:color .2s}
@@ -149,7 +152,14 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 </head>
 <body>
 <header class="top" id="top">
-  <a class="logo" href="#">AI<span>·</span>Поток</a>
+  <a class="logo" href="#" aria-label="Икигай · AI·Поток"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs>
+<linearGradient id="mg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a98bff"/><stop offset="1" stop-color="#f17cb6"/></linearGradient>
+<linearGradient id="mg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#62cfe0"/><stop offset="1" stop-color="#a98bff"/></linearGradient>
+<linearGradient id="mg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f17cb6"/><stop offset="1" stop-color="#ffa35a"/></linearGradient>
+<linearGradient id="mg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa35a"/><stop offset="1" stop-color="#a98bff"/></linearGradient>
+<radialGradient id="mgc"><stop offset="0" stop-color="#fff3c9"/><stop offset=".45" stop-color="#e9bf6b"/><stop offset="1" stop-color="#e9bf6b" stop-opacity="0"/></radialGradient></defs>
+<g fill="none" stroke-width="1.6"><circle cx="20" cy="12.5" r="9" stroke="url(#mg1)"/><circle cx="12.5" cy="20" r="9" stroke="url(#mg2)"/><circle cx="27.5" cy="20" r="9" stroke="url(#mg3)"/><circle cx="20" cy="27.5" r="9" stroke="url(#mg4)"/></g>
+<circle cx="20" cy="20" r="4.2" fill="url(#mgc)"/></svg><b class="word">AI<span>·</span>Поток</b></a>
   <nav aria-label="Разделы"><a href="#">Как это работает</a><a href="#">Кейсы</a><a href="#">Форматы и цены</a><a href="#">Александр</a></nav>
   <a class="pill white sm" href="#go">Хочу в поток</a>
 </header>
