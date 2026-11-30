@@ -57,7 +57,7 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
   opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform 1.1s var(--ease-out)}
 .chap.on{opacity:1;transform:none}
 .chap.on .act{pointer-events:auto}
-.chap .step{font-size:17px;font-weight:600;color:var(--gold);letter-spacing:-.01em}
+.chap .step{font-size:17px;font-weight:600;letter-spacing:-.01em;background:linear-gradient(92deg,rgba(245,245,247,.82),rgba(245,245,247,.38));-webkit-background-clip:text;background-clip:text;color:transparent}
 .chap h1,.chap h2{margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.05;max-width:16ch;text-wrap:balance}
 .chap h1{font-size:clamp(44px,7.2vw,96px)}
 .chap h2{font-size:clamp(38px,5.6vw,72px)}
@@ -71,14 +71,21 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
 .role:hover,.role.hot{background:rgba(255,255,255,.16)}
 .role:active{transform:scale(.96)}
 .role i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
-.tag3d{position:absolute;left:0;top:0;z-index:5;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border:0;border-radius:10px;cursor:pointer;
-  font:500 13px/1 var(--font);color:var(--ink);background:rgba(20,20,22,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);opacity:0;pointer-events:none;white-space:nowrap;will-change:transform,opacity;transition:background .2s}
-.tag3d i{width:7px;height:7px;border-radius:50%;flex:none}
+.tag3d{position:absolute;left:0;top:0;z-index:5;padding:10px 12px;border:0;background:none;cursor:pointer;
+  font:500 14px/1 var(--font);letter-spacing:-.01em;color:rgba(245,245,247,.82);text-shadow:0 1px 10px rgba(0,0,0,.9);
+  opacity:0;pointer-events:none;white-space:nowrap;will-change:transform,opacity;transition:color .2s}
 .tag3d.live{pointer-events:auto}
-.tag3d:hover,.tag3d.hot{background:rgba(255,255,255,.18)}
+.tag3d:hover,.tag3d.hot{color:#fff}
 .drag{position:absolute;left:50%;top:calc(50% + 4vh);transform:translateX(-50%);font-size:13px;color:var(--grey);pointer-events:none;transition:opacity .6s;white-space:nowrap}
-.scrollcue{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-size:13px;color:var(--grey);transition:opacity .6s}
+.scrollcue{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;justify-items:center;gap:8px;
+  font-size:13px;color:var(--grey);transition:opacity .6s}
+.scrollcue svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;animation:fadecue 2.6s var(--ease) infinite}
+.scrollcue .ln{stroke-dasharray:24;stroke-dashoffset:24;animation:drawln 2.6s var(--ease) infinite}
+.scrollcue .hd{stroke-dasharray:18;stroke-dashoffset:18;animation:drawhd 2.6s var(--ease) infinite}
+@keyframes drawln{0%{stroke-dashoffset:24}40%,100%{stroke-dashoffset:0}}
+@keyframes drawhd{0%,35%{stroke-dashoffset:18}60%,100%{stroke-dashoffset:0}}
+@keyframes fadecue{0%,75%{opacity:1}95%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.scrollcue svg,.scrollcue .ln,.scrollcue .hd{animation:none;stroke-dashoffset:0;opacity:1}}
 
 /* light section after the scene, Apple-style alternation */
 .light{background:var(--light);color:var(--light-ink);padding:16vh max(24px,6vw) 18vh;display:grid;justify-items:center;text-align:center;gap:18px}
@@ -128,7 +135,7 @@ html.ios .top nav{display:none}
   .chap{padding-bottom:calc(7vh + env(safe-area-inset-bottom,0px))}
   html.ios .chap:not(.first){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   .chap .act{gap:18px}
-  .role{font-size:14px;padding:9px 13px}
+  .chap .roles{display:none}
 }
 @media (prefers-reduced-motion:reduce){.chap,.sheet,.scrim,.dock{transition:none}}
 .nogl .stage{height:auto}.nogl .sticky{height:auto}.nogl canvas{display:none}
@@ -162,7 +169,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
     <div class="chap" data-chap="2">
       <div class="step">Недели 2–4</div>
       <h2>Потом <span class="g">команда</span>.</h2>
-      <p>Шесть AI-помощников берут на себя рутину. Нажми на любого, чтобы узнать, что он делает.</p>
+      <p>Шесть AI-помощников берут на себя рутину. Нажми на любого из них, чтобы узнать, что он делает.</p>
       <div class="roles act" id="roles"></div>
     </div>
     <div class="chap" data-chap="3">
@@ -173,7 +180,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
     </div>
     <div id="tags3d"></div>
     <div class="drag" id="drag">Потяни, чтобы покрутить</div>
-    <div class="scrollcue" id="cue">Прокрути вниз</div>
+    <div class="scrollcue" id="cue">Тяни<svg viewBox="0 0 16 30" width="16" height="30" aria-hidden="true"><path class="ln" d="M8 2v24"/><path class="hd" d="M2 20l6 6 6-6"/></svg></div>
   </div>
 </section>
 
@@ -210,7 +217,7 @@ const ROLES = [
 ];
 
 /* ---------- sheet ---------- */
-const sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim'), rolesEl = document.getElementById('roles');
+const sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim'), rolesEl = document.getElementById('roles') || document.createElement('div');
 let activeRole = -1, hoverRole = -1;
 function openRole(k) {
   const r = ROLES[k]; activeRole = k;
@@ -328,7 +335,7 @@ const sats = ROLES.map((r, k) => {
   const m = new THREE.Mesh(satGeo, new THREE.MeshBasicMaterial({ color: col.clone().lerp(new THREE.Color('#ffffff'), 0.25), transparent: true, opacity: 0 }));
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
   glow.scale.setScalar(1.1); m.add(glow); world.add(m);
-  const tag = document.createElement('button'); tag.className = 'tag3d'; tag.innerHTML = `<i style="background:${r.color}"></i>${r.name}`;
+  const tag = document.createElement('button'); tag.className = 'tag3d'; tag.textContent = r.name;
   tag.addEventListener('click', () => openRole(k)); tag.addEventListener('pointerenter', () => { hoverRole = k; }); tag.addEventListener('pointerleave', () => { hoverRole = -1; });
   tagsEl.appendChild(tag);
   return { m, glow, tag, col, inc: (k - 2.5) * 0.2, phase: k / ROLES.length * Math.PI * 2, speed: 0.14 + (k % 3) * 0.03, r: 3.0 + (k % 2) * 0.5 };
