@@ -57,7 +57,9 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
   opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform 1.1s var(--ease-out)}
 .chap.on{opacity:1;transform:none}
 .chap.on .act{pointer-events:auto}
-.chap .step{font-size:17px;font-weight:600;letter-spacing:-.01em;background:linear-gradient(92deg,rgba(245,245,247,.82),rgba(245,245,247,.38));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chap .step{font-size:15px;font-weight:600;letter-spacing:-.01em;color:rgba(245,245,247,.9);padding:8px 16px;border-radius:980px;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.35)}
 .chap h1,.chap h2{margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.05;max-width:16ch;text-wrap:balance}
 .chap h1{font-size:clamp(44px,7.2vw,96px)}
 .chap h2{font-size:clamp(38px,5.6vw,72px)}
