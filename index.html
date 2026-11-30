@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI·Поток — демо первого экрана</title>
+<title>AI·Поток — второй мозг для твоего бизнеса</title>
+<meta name="description" content="Пять недель в небольшой группе с Александром Кузнецовым. Соберёшь систему, которая помнит твоё дело и работает вместе с AI-командой.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kozypot.github.io/aipotok-demo/">
+<meta property="og:title" content="AI·Поток — второй мозг для твоего бизнеса">
+<meta property="og:description" content="Пять недель в небольшой группе с Александром Кузнецовым. Соберёшь систему, которая помнит твоё дело и работает вместе с AI-командой.">
+<meta property="og:image" content="https://kozypot.github.io/aipotok-demo/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07080d">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -265,9 +273,14 @@ html.ios body.sheet-open .dock{transform:translate(-50%,140%)}
 .people{padding-bottom:110px}
 .polas{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px max(24px,calc((100vw - 1080px)/2)) 40px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .polas::-webkit-scrollbar{display:none}
-.polas img{flex:none;width:min(260px,62vw);height:auto;scroll-snap-align:center;filter:drop-shadow(0 18px 30px rgba(0,0,0,.18));transition:transform .5s var(--ease-out)}
-.polas img:nth-child(odd){transform:rotate(-2.5deg)}.polas img:nth-child(even){transform:rotate(2deg) translateY(10px)}
-.polas img:hover{transform:rotate(0) scale(1.03)}
+.pola{flex:none;margin:0;width:min(250px,62vw);padding:12px 12px 16px;background:#fff;border-radius:6px;scroll-snap-align:center;
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 40px -14px rgba(0,0,0,.28);transition:transform .6s var(--ease-out)}
+.pola img{display:block;width:100%;height:auto;aspect-ratio:520/600;object-fit:cover;border-radius:2px}
+.pola figcaption{padding:12px 4px 0;display:grid;gap:2px}
+.pola b{font-size:16px;letter-spacing:-.015em;color:var(--light-ink)}
+.pola span{font-size:13px;color:#86868b}
+.pola:nth-child(odd){transform:rotate(-2.2deg)}.pola:nth-child(even){transform:rotate(1.8deg) translateY(10px)}
+@media (hover:hover){.pola:hover{transform:rotate(0) translateY(-4px) scale(1.02)}}
 
 /* prices */
 .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
@@ -504,12 +517,11 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
     <p class="lead rv">Сообщество, которое Александр собрал с мая 2025 года. Завтраки, встречи и знакомства с теми, кто строит большие компании.</p>
   </div>
   <div class="polas rv" tabindex="0" aria-label="Фото со встреч">
-    <img src="img/p-zavadskih.webp" width="560" height="757" alt="Александр с Андреем Завадских, CEO Точка Банка" loading="lazy">
-    <img src="img/p-hartmann.webp" width="560" height="757" alt="Александр с Оскаром Хартманном" loading="lazy">
-    <img src="img/p-kravtsov.webp" width="560" height="757" alt="Александр с Александром Кравцовым, «Экспедиция»" loading="lazy">
-    <img src="img/p-tokovinin.webp" width="560" height="757" alt="Александр с Михаилом Токовининым, amoCRM" loading="lazy">
-    <img src="img/p-avin.webp" width="560" height="757" alt="Александр с Евгением Авиным, «Клаустрофобия»" loading="lazy">
-    <img src="img/p-nabiullin.webp" width="560" height="757" alt="Александр с Ильназом Набиуллиным, INBRAND" loading="lazy">
+    <figure class="pola"><img src="img/p-zavadskih.webp" alt="Александр Кузнецов и Андрей Завадских" width="520" height="808" loading="lazy"><figcaption><b>Андрей Завадских</b><span>CEO Точка Банка</span></figcaption></figure>
+    <figure class="pola"><img src="img/p-kravtsov.webp" alt="Александр Кузнецов и Александр Кравцов" width="520" height="604" loading="lazy"><figcaption><b>Александр Кравцов</b><span>«Экспедиция»</span></figcaption></figure>
+    <figure class="pola"><img src="img/p-tokovinin.webp" alt="Александр Кузнецов и Михаил Токовинин" width="520" height="621" loading="lazy"><figcaption><b>Михаил Токовинин</b><span>amoCRM</span></figcaption></figure>
+    <figure class="pola"><img src="img/p-avin.webp" alt="Александр Кузнецов и Евгений Авин" width="520" height="617" loading="lazy"><figcaption><b>Евгений Авин</b><span>«Клаустрофобия»</span></figcaption></figure>
+    <figure class="pola"><img src="img/p-nabiullin.webp" alt="Александр Кузнецов и Ильназ Набиуллин" width="520" height="606" loading="lazy"><figcaption><b>Ильназ Набиуллин</b><span>INBRAND</span></figcaption></figure>
   </div>
 </section>
 
