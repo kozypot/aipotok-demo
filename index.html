@@ -514,13 +514,22 @@ em.g{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   background:radial-gradient(60% 70% at 50% 115%,rgba(154,104,180,.30),transparent 70%),radial-gradient(40% 50% at 28% 110%,rgba(61,167,208,.22),transparent 70%),radial-gradient(40% 50% at 74% 110%,rgba(233,123,115,.18),transparent 70%),var(--tint)}
 .fpanel .act{margin-top:34px}
 .cta-big{position:relative;display:inline-flex;align-items:center;gap:12px;padding:20px 34px 20px 36px;border-radius:999px;color:#fff;text-decoration:none;
-  font:700 19px/1 var(--display);letter-spacing:-.01em;background:linear-gradient(135deg,#2C86AE 0%,#8556A0 52%,#CF5F57 100%);text-shadow:0 1px 2px rgba(0,0,0,.18);
+  font:700 19px/1 var(--display);letter-spacing:-.01em;background:linear-gradient(120deg,#2C86AE 0%,#8556A0 25%,#CF5F57 50%,#8556A0 75%,#2C86AE 100%);background-size:220% 100%;animation:ctaFlow 9s ease-in-out infinite alternate;text-shadow:0 1px 2px rgba(0,0,0,.18);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 44px -10px rgba(154,104,180,.75);transition:transform .35s var(--ease-out),box-shadow .35s var(--ease)}
-.cta-big::before{content:'';position:absolute;inset:-14px;z-index:-1;border-radius:inherit;background:inherit;filter:blur(26px);opacity:.55;animation:ctaBreathe 3.6s ease-in-out infinite}
+.cta-big::before{content:'';position:absolute;inset:-14px;z-index:-1;border-radius:inherit;background:inherit;filter:blur(26px);opacity:.55;animation:ctaBreathe 3.6s ease-in-out infinite,ctaFlow 9s ease-in-out infinite alternate}
 .cta-big svg{width:20px;height:20px;transition:transform .35s var(--ease-out)}
 .cta-big:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 56px -10px rgba(154,104,180,.9)}
 .cta-big:hover svg{transform:translateX(4px)}
 .cta-big:active{transform:scale(.97)}
+.cta-big span,.cta-big svg{position:relative;z-index:1}
+.cta-big::after{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.34) 50%,transparent 62%) no-repeat;background-size:260% 100%;background-position:160% 0;animation:ctaSheen 5.5s ease-in-out infinite 1.2s}
+.cta-big svg{animation:ctaNudge 3.2s ease-in-out infinite 2s}
+@keyframes ctaFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes ctaSheen{0%,62%{background-position:160% 0}84%,100%{background-position:-60% 0}}
+@keyframes ctaNudge{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(5px)}90%{transform:translateX(1px)}}
+.cta-big:hover svg{animation:none}
+@media (prefers-reduced-motion:reduce){.cta-big,.cta-big::after,.cta-big svg{animation:none}}
 @keyframes ctaBreathe{0%,100%{opacity:.42;transform:scale(.96)}50%{opacity:.7;transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.cta-big::before{animation:none}}
 @media (max-width:760px){.wrap.fpanel{border-radius:26px;margin:0 -8px}.cta-big{font-size:18px;padding:19px 30px 19px 32px}}
@@ -783,7 +792,7 @@ else if(/android/i.test(u))h.classList.add('android','touch');})(document.docume
   <div class="wrap narrow center fpanel">
     <div class="eyebrow rv">Набор без даты</div><h2 class="rv">Откликнись, и Александр напишет <em class="g">первым</em>.</h2>
     <p class="lead rv">Отклик ни к чему не обязывает. Расскажешь задачу, подберём формат, дальше решаешь ты.</p>
-    <div class="act rv"><a class="cta-big" href="#prices">Выбрать формат<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <div class="act rv"><a class="cta-big" href="#prices"><span>Выбрать формат</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
 </section>
 
