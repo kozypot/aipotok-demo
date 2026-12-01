@@ -1191,6 +1191,10 @@ window.rowGlide=(function(){
 /* reel arrows: two cards per press, same glide; disabled at the ends */
 (function(){
   var reel=document.getElementById('reel'); if(!reel)return;
+  // the first card starts exactly on the heading's left edge, whatever width the text column has on this screen
+  var col=reel.parentElement.querySelector('.wrap');
+  function align(){if(!col)return;var cs=getComputedStyle(col),edge=col.getBoundingClientRect().left+parseFloat(cs.paddingLeft||0)-reel.getBoundingClientRect().left;reel.style.setProperty('--pad',Math.max(16,Math.round(edge))+'px');}
+  align(); addEventListener('resize',align);
   var btns=[].slice.call(document.querySelectorAll('.rbtn'));
   function sync(){var max=reel.scrollWidth-reel.clientWidth-2;btns.forEach(function(b){b.disabled=+b.dataset.d<0?reel.scrollLeft<=2:reel.scrollLeft>=max;});}
   btns.forEach(function(b){b.addEventListener('click',function(){
