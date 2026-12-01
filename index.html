@@ -13,6 +13,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06070A">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,20 +141,21 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
   .grab{display:none}
 }
 
-/* iPhone: floating glass CTA, like iOS 26 controls */
+/* phones and tablets: floating CTA (glass like iOS 26 controls; a lighter blur on Android) */
 .dock{display:none}
-html.ios .dock{display:flex;position:fixed;z-index:40;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom,0px) - 4px));transform:translate(-50%,140%);
+html.touch .dock{display:flex;position:fixed;z-index:40;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom,0px) - 4px));transform:translate(-50%,140%);
   gap:6px;padding:6px;border-radius:980px;background:rgba(40,40,44,.55);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
   box-shadow:inset 0 0 0 1px var(--glass-edge),inset 0 1px 0 rgba(255,255,255,.22),0 14px 36px rgba(0,0,0,.45);transition:transform .6s var(--ease-out)}
-html.ios .dock.on{transform:translate(-50%,0)}
-html.ios body.sheet-open .dock{transform:translate(-50%,140%)}
+html.touch .dock.on{transform:translate(-50%,0)}
+html.touch body.sheet-open .dock{transform:translate(-50%,140%)}
+html.android .dock{background:rgba(24,26,31,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);bottom:max(16px,env(safe-area-inset-bottom,0px))}
 .dock .pill{padding:12px 20px;font-size:16px;white-space:nowrap}
 .dock .ghost{background:transparent;color:var(--ink)}
 
 @media (max-width:980px){.top nav{display:none}}
 @media (max-width:760px){
   .chap{padding-bottom:calc(7vh + env(safe-area-inset-bottom,0px))}
-  html.ios .chap:not(.first){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  html.touch .chap:not(.first){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   .chap .act{gap:18px}
   .role{font-size:14px;padding:9px 13px}
 }
@@ -443,9 +445,18 @@ em.g{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .podcast span span{display:block;margin-top:3px;font-size:13px;color:var(--grey)}
 .pill{font-family:var(--font)}
 .logos img{opacity:.7}
+/* short or very narrow phones (also big system text on Android): the agents sit in one swipeable row, so the brain keeps its room */
+@media (max-width:760px) and (max-height:740px),(max-width:340px){
+  .chap .roles{flex-wrap:nowrap;justify-content:flex-start;justify-self:stretch;max-width:none;min-width:0;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:6px -24px 0;padding:2px 24px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+  .chap .roles::-webkit-scrollbar{display:none}
+  .chap .role{flex:none}
+}
+@media (pointer:coarse){.logo{padding:7px 0;margin:-7px 0}}
 </style>
-<script>document.documentElement.classList.add('js');/* Apple devices get iOS touches (glass dock, no centred nav) */
-if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');</script>
+<script>(function(h,u){h.classList.add('js');/* phones and tablets get the floating CTA dock: glass on Apple, a calmer surface on Android */
+if(/iphone|ipad|ipod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))h.classList.add('ios','touch');
+else if(/android/i.test(u))h.classList.add('android','touch');})(document.documentElement,navigator.userAgent);</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
@@ -683,11 +694,16 @@ function openRole(k) {
   document.getElementById('sheetLead').textContent = r.lead;
   document.getElementById('sheetTags').innerHTML = r.tags.map(t => `<span>${t}</span>`).join('');
   document.getElementById('sheetCase').textContent = r.case;
+  if (!(history.state && history.state.sheet)) history.pushState({ sheet: 1 }, '');
   sheet.hidden = false; document.body.classList.add('sheet-open'); requestAnimationFrame(() => requestAnimationFrame(() => { sheet.classList.add('on'); scrim.classList.add('on'); }));
   document.getElementById('sheetX').focus({ preventScroll: true });
   rolesEl.querySelectorAll('.role').forEach((b, i) => b.classList.toggle('hot', i === k));
 }
-function closeRole() {
+// the sheet owns one history entry, so Android's back gesture (and the browser back button) closes it instead of leaving the page
+if (history.state && history.state.sheet) history.replaceState(null, '');
+function closeRole() { if (history.state && history.state.sheet) history.back(); else hideRole(); }
+addEventListener('popstate', () => { if (sheet.classList.contains('on')) hideRole(); });
+function hideRole() {
   sheet.classList.remove('on'); scrim.classList.remove('on'); document.body.classList.remove('sheet-open'); activeRole = -1;
   rolesEl.querySelectorAll('.role').forEach(b => b.classList.remove('hot'));
   setTimeout(() => { if (!sheet.classList.contains('on')) sheet.hidden = true; }, 550);
@@ -710,24 +726,32 @@ const topBar = document.getElementById('top'), dock = document.getElementById('d
 const lightSecs = [...document.querySelectorAll('.sec.light')];
 const onScroll = () => {
   topBar.classList.toggle('solid', scrollY > 30); dock.classList.toggle('on', scrollY > innerHeight * 0.6);
-  const y = 28; topBar.classList.toggle('lite', lightSecs.some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
+  const y = 28, lite = lightSecs.some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+  topBar.classList.toggle('lite', lite);
+  // Chrome on Android paints its toolbar with theme-color: keep it the same colour as the header under it
+  if (lite !== themeLite) { themeLite = lite; themeMeta.content = lite ? '#FAFAF9' : '#06070A'; }
 };
+const themeMeta = document.querySelector('meta[name="theme-color"]'); let themeLite = null;
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 /* ---------- 3D scene ---------- */
 const canvas = document.getElementById('gl');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const portrait = () => innerWidth < innerHeight;
+// the scene is laid out in the canvas's own size (the sticky block is 100svh), not innerHeight:
+// on Android and iOS innerHeight grows when the browser toolbar hides, which used to squash the scene
+let VW = innerWidth, VH = innerHeight;
+const portrait = () => VW < VH;
 const small = Math.min(innerWidth, innerHeight) < 700 || matchMedia('(pointer: coarse)').matches;
+const weak = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;   // budget Android phones
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
 catch { document.documentElement.classList.add('nogl'); document.querySelectorAll('.chap').forEach(c => c.classList.add('on')); throw new Error('no webgl'); }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, weak ? 1.5 : 2));
 renderer.setClearColor(0x000000, 0);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
 
-const N = small ? 9000 : 18000;
+const N = weak ? 6500 : small ? 9000 : 18000;
 const rnd = (a, b) => a + Math.random() * (b - a);
 const chaos = new Float32Array(N * 3), brain = new Float32Array(N * 3), table = new Float32Array(N * 3), seed = new Float32Array(N);
 for (let j = 0; j < N; j++) {
@@ -831,12 +855,14 @@ addEventListener('pointermove', e => {
 addEventListener('pointerup', e => {
   if (drag && dragged) { targetV = performance.now() - lastMove < 80 ? Math.max(-4, Math.min(4, moveV)) : 0; }
   if (drag && !dragged) {
-    let best = -1, bd = 36; const v = new THREE.Vector3();
-    sats.forEach((s, k) => { if (s.m.material.opacity < 0.5) return; s.m.getWorldPosition(v).project(camera); const d = Math.hypot((v.x * 0.5 + 0.5) * innerWidth - e.clientX, (-v.y * 0.5 + 0.5) * innerHeight - e.clientY); if (d < bd) { bd = d; best = k; } });
+    let best = -1, bd = 36; const v = new THREE.Vector3(), cr = canvas.getBoundingClientRect();
+    sats.forEach((s, k) => { if (s.m.material.opacity < 0.5) return; s.m.getWorldPosition(v).project(camera); const d = Math.hypot(cr.left + (v.x * 0.5 + 0.5) * VW - e.clientX, cr.top + (-v.y * 0.5 + 0.5) * VH - e.clientY); if (d < bd) { bd = d; best = k; } });
     if (best >= 0) openRole(best);
   }
   drag = null;
 });
+// when the browser takes the gesture over for scrolling (Android does this a lot), forget the drag
+addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) drag = null; });
 canvas.style.touchAction = 'pan-y';
 // Mac trackpad: a two-finger horizontal swipe spins the brain (and doesn't trigger «back»); vertical swipes still scroll the page
 canvas.addEventListener('wheel', e => {
@@ -862,14 +888,24 @@ const mouse = new THREE.Vector2(), look = new THREE.Vector2();
 const mouseS = new THREE.Vector2(9, 9);
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); mouseS.copy(mouse); } });
 document.addEventListener('pointerleave', () => mouseS.set(9, 9));
-function resize() { renderer.setSize(innerWidth, innerHeight, false); uni.uAspect.value = innerWidth / innerHeight; camera.aspect = innerWidth / innerHeight; camera.fov = portrait() ? 52 : 38; camera.updateProjectionMatrix(); }
+let sized = '';
+function resize() {
+  VW = canvas.clientWidth || innerWidth; VH = canvas.clientHeight || innerHeight;
+  if (sized === VW + 'x' + VH) return; sized = VW + 'x' + VH;          // a toolbar show/hide doesn't change the canvas: no relayout, no jump
+  renderer.setSize(VW, VH, false); uni.uAspect.value = VW / VH; camera.aspect = VW / VH; camera.fov = portrait() ? 52 : 38; camera.updateProjectionMatrix();
+}
 addEventListener('resize', resize); resize(); readScroll();
+// draw only while the scene is on screen: the rest of the page costs no GPU and no battery
+let sceneOn = true;
+new IntersectionObserver(es => { sceneOn = es[0].isIntersecting; }).observe(stage);
 
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), core = new THREE.Vector3(), eul = new THREE.Euler();
 const clock = new THREE.Clock(); let T = 0;
 function frame() {
-  const dt = Math.min(clock.getDelta(), 0.05); if (!reduce) T += dt;
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (!sceneOn) { requestAnimationFrame(frame); return; }
+  if (!reduce) T += dt;
   prog += (target - prog) * (reduce ? 1 : 1 - Math.pow(0.004, dt));            // soft easing of the scroll
   const pBrain = ss(0.08, 0.3, prog), pTeam = ss(0.36, 0.56, prog), pTable = ss(0.66, 0.9, prog);
   uni.uT.value = T; uni.uBrain.value = pBrain; uni.uTable.value = pTable;
@@ -882,12 +918,12 @@ function frame() {
 
   // the scene sits above the text and rises to look down on the table at the end
   look.lerp(mouse, 1 - Math.pow(0.05, dt));
-  const shortP = portrait() && innerHeight < 760;
+  const shortP = portrait() && VH < 760;
   camera.position.set(look.x * 0.5, look.y * 0.3 + pTable * 4.4, (portrait() ? (shortP ? 15.5 : 12.5) : 12.8) - pTable * 1.2);
   camera.lookAt(0, pTable * 0.1, 0);
   // keep the object in the upper part of the screen so it never sits under the text
-  const shift = innerHeight * (portrait() ? (innerHeight < 760 ? 0.24 : 0.2) : 0.17) * Math.max(pBrain, 0.0);
-  camera.setViewOffset(innerWidth, innerHeight, 0, shift, innerWidth, innerHeight);
+  const shift = VH * (portrait() ? (VH < 760 ? 0.24 : 0.2) : 0.17) * Math.max(pBrain, 0.0);
+  camera.setViewOffset(VW, VH, 0, shift, VW, VH);
 
   // agents: leave the brain, orbit, then take seats around the table
   const R = portrait() ? 0.72 : 1, focus = activeRole >= 0 ? activeRole : hoverRole;
@@ -904,12 +940,24 @@ function frame() {
     s.glow.material.opacity = s.m.material.opacity * (focus === k ? 1 : 0.6);
     const want = (0.5 + 0.5 * on) * (focus === k ? 1.5 : 1); s.m.scale.setScalar(s.m.scale.x + (want - s.m.scale.x) * Math.min(1, dt * 8));
     orbits[k].scale.setScalar(R); orbits[k].material.opacity = 0.07 * pTeam * (1 - pTable);
-    // label beside the sphere, kept on screen
+    // label beside the sphere, kept on screen (measured here, drawn below)
     s.m.getWorldPosition(v).project(camera);
-    const vis = on > 0.7 && v.z < 1 ? (on - 0.7) / 0.3 * dim : 0;
-    const w = s.tag.offsetWidth / 2 + 10, x = Math.min(innerWidth - w, Math.max(w, (v.x * 0.5 + 0.5) * innerWidth)), y = (-v.y * 0.5 + 0.5) * innerHeight;
-    s.tag.style.transform = `translate(${x}px,${y}px) translate(-50%,-150%)`;
-    s.tag.style.opacity = vis.toFixed(2); s.tag.classList.toggle('live', vis > 0.5); s.tag.classList.toggle('hot', focus === k);
+    s.lv = on > 0.7 && v.z < 1 ? (on - 0.7) / 0.3 * dim : 0; s.lz = v.z;
+    s.lw = s.tag.offsetWidth; s.lh = s.tag.offsetHeight;
+    s.lx = Math.min(VW - s.lw / 2 - 10, Math.max(s.lw / 2 + 10, (v.x * 0.5 + 0.5) * VW)); s.ly = (-v.y * 0.5 + 0.5) * VH;
+  });
+  // labels never print over each other: nearest (or the one in focus) wins, the one behind it fades out until they part
+  const shown = [];
+  sats.map((s, k) => k).sort((a, b) => (b === focus) - (a === focus) || sats[a].lz - sats[b].lz).forEach(k => {
+    const s = sats[k]; let hide = false;
+    if (s.lv > 0.05) {
+      for (const o of shown) if (Math.abs(o.lx - s.lx) < (o.lw + s.lw) / 2 - 20 && Math.abs(o.ly - s.ly) < (o.lh + s.lh) / 2 - 17) { hide = true; break; }
+      if (!hide && s.lv > 0.3) shown.push(s);
+    }
+    s.lf = (s.lf ?? 1) + ((hide ? 0 : 1) - (s.lf ?? 1)) * Math.min(1, dt * 10);
+    const op = s.lv * s.lf;
+    s.tag.style.transform = `translate(${s.lx}px,${s.ly}px) translate(-50%,-150%)`;
+    s.tag.style.opacity = op.toFixed(2); s.tag.classList.toggle('live', op > 0.5); s.tag.classList.toggle('hot', focus === k);
   });
   // data streams along arcs between the core and each agent
   const sv = pTeam * (1 - pTable * 0.4);
@@ -926,7 +974,7 @@ function frame() {
   }
   // hint sits just under the brain
   tmp.set(0, -2.15, 0).project(camera);
-  drag_hint.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * innerWidth}px, ${(-tmp.y * 0.5 + 0.5) * innerHeight}px) translate(-50%, 0)`;
+  drag_hint.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * VW}px, ${(-tmp.y * 0.5 + 0.5) * VH}px) translate(-50%, 0)`;
   drag_hint.style.opacity = !userSpun && pBrain > 0.8 && pTeam < 0.05 ? 1 : 0;
 
   glowEl.style.opacity = (1 - pBrain * 0.55 - pTable * 0.1).toFixed(3);
