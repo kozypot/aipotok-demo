@@ -533,6 +533,33 @@ em.g{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 @keyframes ctaBreathe{0%,100%{opacity:.42;transform:scale(.96)}50%{opacity:.7;transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.cta-big::before{animation:none}}
 @media (max-width:760px){.wrap.fpanel{border-radius:26px;margin:0 -8px}.cta-big{font-size:18px;padding:19px 30px 19px 32px}}
+/* the five-week path: a line that fills as you scroll; each week lights up in its logo colour; the result leads */
+.psplit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px);align-items:start}
+.pside{position:sticky;top:120px}
+.pfacts{list-style:none;margin:34px 0 0;padding:0;display:grid}
+.pfacts li{padding:14px 0;border-top:1px solid var(--line);color:var(--grey2);font-size:16px}
+.pfacts li:last-child{border-bottom:1px solid var(--line)}
+.pfacts b{color:var(--ink);font:700 17px var(--display);letter-spacing:-.01em}
+.path{position:relative;padding:6px 0 0 46px}
+.psteps{list-style:none;margin:0;padding:0}
+.path::before,.pfill{content:'';position:absolute;left:11px;top:14px;width:2px;border-radius:2px}
+.path::before{bottom:20px;background:rgba(255,255,255,.09)}
+.pfill{height:0;background:linear-gradient(180deg,#6CC3E6,#BE98D8 40%,#F4968F 75%,#F9C352);box-shadow:0 0 12px rgba(190,152,216,.45);transition:height .25s linear}
+.pstep{position:relative;padding:0 0 46px}
+.pstep:last-child{padding-bottom:0}
+.pdot{position:absolute;left:-46px;top:4px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.18);background:var(--bg);transition:border-color .5s var(--ease),background .5s var(--ease),box-shadow .5s var(--ease),transform .5s var(--ease-out)}
+.pdot::after{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--c);opacity:0;transform:scale(.4);transition:opacity .5s var(--ease),transform .5s var(--ease-out)}
+.pmeta{font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(238,240,243,.42);padding-top:10px;transition:color .5s var(--ease)}
+.pres{margin:12px 0 0;font:700 clamp(22px,2.3vw,30px)/1.18 var(--display);letter-spacing:-.025em;color:rgba(238,240,243,.38);transition:color .6s var(--ease)}
+.pdesc{margin:10px 0 0;max-width:32em;font-size:15.5px;line-height:1.5;color:rgba(238,240,243,.34);transition:color .6s var(--ease)}
+.pstep.lit .pdot{border-color:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 14%,transparent),0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}
+.pstep.lit .pdot::after{opacity:1;transform:scale(1)}
+.pstep.lit .pmeta{color:var(--c)}
+.pstep.lit .pres{color:var(--ink)}
+.pstep.lit .pdesc{color:var(--grey)}
+@media (max-width:900px){.psplit{grid-template-columns:1fr}.pside{position:static}.pfacts{margin:26px 0 8px}}
+@media (max-width:760px){.path{padding-left:40px}.pdot{left:-40px;width:22px;height:22px}.path::before,.pfill{left:10px}.pstep{padding-bottom:38px}.pdesc{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.pfill{transition:none}}
 @media (hover:hover) and (pointer:fine){.reel,.polas{cursor:grab}}
 .gliding{scroll-snap-type:none!important}
 .reel.dragging,.polas.dragging,.chats.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
@@ -633,17 +660,24 @@ else if(/android/i.test(u))h.classList.add('android','touch');})(document.docume
 </section>
 
 <section class="sec dark program" id="how">
-  <div class="wrap">
-    <div class="eyebrow rv">Путь</div><h2 class="rv">Пять недель, по слою в&nbsp;<em class="g">неделю</em>.</h2>
-    <p class="lead rv">Встреча раз в неделю, два часа. Между встречами 3–5 часов своей работы в удобное время. Все встречи в записи.</p>
-    <ol class="weeks">
-      <li class="rv"><span class="n">00</span><div><h3>До старта</h3><p>Две встречи: общая концепция и техническая настройка. Техэксперт на связи, семь коротких видео.</p><p class="res">Всё установлено, AI видит твои файлы.</p></div></li>
-      <li class="rv"><span class="n">01</span><div><h3>Старт</h3><p>Каждый рассказывает свой запрос, Александр говорит, что из этого реально собрать. Пишем «конституцию» системы: кто ты, куда идёшь, бизнес и стратегия.</p><p class="res">Система знает тебя.</p></div></li>
-      <li class="rv"><span class="n">02</span><div><h3>AI-команда под твой бизнес</h3><p>Оркестратор и роли под твою модель: маркетолог, финансист, редактор. Совет директоров на твоих данных.</p><p class="res">Совет директоров обсуждает твои решения.</p></div></li>
-      <li class="rv"><span class="n">03</span><div><h3>Работает круглосуточно</h3><p>Переезд на сервер прямо на встрече, доступы, резервная копия.</p><p class="res">Агенты работают, пока ты спишь и ноутбук выключен.</p></div></li>
-      <li class="rv"><span class="n">04</span><div><h3>Ассистент в Telegram</h3><p>Бот принимает задачи голосом, почта и календарь подключены.</p><p class="res">Утренний брифинг приходит сам.</p></div></li>
-      <li class="rv"><span class="n">05</span><div><h3>Финал</h3><p>Каждый показывает то, что собрал и уже использует в деле.</p><p class="res">Доведённая задача и система, которая остаётся у тебя.</p></div></li>
-    </ol>
+  <div class="wrap psplit">
+    <div class="pside">
+      <div class="eyebrow rv">Путь</div><h2 class="rv">Пять недель, по слою в&nbsp;<em class="g">неделю</em>.</h2>
+      <ul class="pfacts rv">
+        <li><b>1 встреча</b> в неделю, два часа</li>
+        <li><b>3–5 часов</b> своей работы между встречами</li>
+        <li><b>Все встречи</b> в записи</li>
+      </ul>
+    </div>
+    <div class="path" id="path"><span class="pfill" aria-hidden="true"></span>
+    <ol class="psteps">
+      <li class="pstep" style="--c:#6CC3E6"><span class="pdot" aria-hidden="true"></span><div class="pmeta">До старта</div><p class="pres">Всё установлено, AI видит твои файлы.</p><p class="pdesc">Две встречи: концепция и техническая настройка. Техэксперт на связи, семь коротких видео.</p></li>
+      <li class="pstep" style="--c:#BE98D8"><span class="pdot" aria-hidden="true"></span><div class="pmeta">Неделя 1 · Старт</div><p class="pres">Система знает тебя.</p><p class="pdesc">Пишем «конституцию» системы: кто ты, куда идёшь, бизнес и стратегия.</p></li>
+      <li class="pstep" style="--c:#7FCBA6"><span class="pdot" aria-hidden="true"></span><div class="pmeta">Неделя 2 · AI-команда</div><p class="pres">Совет директоров обсуждает твои решения.</p><p class="pdesc">Оркестратор и роли под твою модель: маркетолог, финансист, редактор.</p></li>
+      <li class="pstep" style="--c:#F4968F"><span class="pdot" aria-hidden="true"></span><div class="pmeta">Неделя 3 · Круглосуточно</div><p class="pres">Агенты работают, пока ты спишь.</p><p class="pdesc">Переезд на сервер прямо на встрече, доступы, резервная копия.</p></li>
+      <li class="pstep" style="--c:#79A8E0"><span class="pdot" aria-hidden="true"></span><div class="pmeta">Неделя 4 · Telegram</div><p class="pres">Утренний брифинг приходит сам.</p><p class="pdesc">Бот принимает задачи голосом, почта и календарь подключены.</p></li>
+      <li class="pstep" style="--c:#F9C352"><span class="pdot" aria-hidden="true"></span><div class="pmeta">Неделя 5 · Финал</div><p class="pres">Доведённая задача и система, которая остаётся у тебя.</p><p class="pdesc">Каждый показывает то, что собрал и уже использует в деле.</p></li>
+    </ol></div>
   </div>
 </section>
 
@@ -1223,6 +1257,21 @@ window.rowGlide=(function(){
   tr.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var g=geo();reel.scrollLeft=drag.s+(e.clientX-drag.x)*g.max/Math.max(1,g.W-g.tw);});
   function up(){if(!drag)return;drag=null;tr.classList.remove('drag');rowGlide.glide(reel,rowGlide.nearest(reel,reel.scrollLeft),360);}
   tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);tr.addEventListener('lostpointercapture',up);
+})();
+/* five-week path: fill the line up to the reading point; light each week the line has reached */
+(function(){
+  var path=document.getElementById('path'); if(!path)return;
+  var fill=path.querySelector('.pfill'),steps=[].slice.call(path.querySelectorAll('.pstep'));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){fill.style.height='calc(100% - 34px)';steps.forEach(function(s){s.classList.add('lit');});return;}
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var r=path.getBoundingClientRect(),read=innerHeight*0.62,top=r.top+14,maxH=r.height-34;
+    var h=Math.max(0,Math.min(maxH,read-top)); fill.style.height=h+'px';
+    steps.forEach(function(s){var d=s.querySelector('.pdot').getBoundingClientRect();s.classList.toggle('lit',d.top+d.height/2<=read);});
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+  addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); update();
 })();
 /* graduates' voices: play/pause, seek on the bar, live caption from the .vtt; starting one pauses the others */
 (function(){
