@@ -503,7 +503,8 @@ em.g{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .reel .qcard p{margin:0;font:italic 400 22px/1.35 var(--serif);letter-spacing:-.005em}
 .reel .qcard span{font:500 12px/1.4 var(--mono);letter-spacing:.02em;color:rgba(255,255,255,.6)}
 @media (hover:hover) and (pointer:fine){.reel,.polas{cursor:grab}}
-.reel.dragging,.polas.dragging,.chats.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none;-webkit-user-select:none}
+.gliding{scroll-snap-type:none!important}
+.reel.dragging,.polas.dragging,.chats.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .dragging .vbtn,.dragging .vbar{cursor:grabbing}
 </style>
 <script>(function(h,u){h.classList.add('js');/* phones and tablets get the floating CTA dock: glass on Apple, a calmer surface on Android */
@@ -1104,41 +1105,68 @@ requestAnimationFrame(frame);
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -12% 0px',threshold:0.12});
   els.forEach(function(e){io.observe(e)});
 })();
-/* grab with the mouse and swipe: the reel, the polaroids and the chat row follow the hand,
-   keep a bit of momentum on release and settle on a card; a drag never fires the click under it */
-(function(){
+/* swipe rows (reel, polaroids, chats): grab with the mouse, throw, and the row glides to rest on a card.
+   Snapping is switched off while we move the row ourselves and back on only once it has landed exactly on a card,
+   so there is never a jump. Touch and trackpads keep the browser's own scrolling. */
+window.rowGlide=(function(){
+  var ease=function(t){return 1-Math.pow(1-t,3);};
+  function snaps(el){
+    var er=el.getBoundingClientRect(),cs=getComputedStyle(el),pl=parseFloat(cs.paddingLeft)||0,max=el.scrollWidth-el.clientWidth,out=[];
+    [].forEach.call(el.children,function(c){
+      var r=c.getBoundingClientRect(),x=r.left-er.left+el.scrollLeft,al=getComputedStyle(c).scrollSnapAlign;
+      var to=/center/.test(al)?x+r.width/2-el.clientWidth/2:x-pl;
+      out.push(Math.max(0,Math.min(max,Math.round(to))));
+    });
+    return out;
+  }
+  function nearest(el,x){var best=x,d=1e9;snaps(el).forEach(function(p){if(Math.abs(p-x)<d){d=Math.abs(p-x);best=p;}});return best;}
+  function glide(el,to,ms){
+    cancelAnimationFrame(el._gl||0);
+    var from=el.scrollLeft,dist=to-from; if(Math.abs(dist)<1){el.classList.remove('gliding');return;}
+    ms=ms||Math.max(320,Math.min(720,Math.abs(dist)*0.9));
+    el.classList.add('gliding'); var t0=performance.now();
+    (function f(now){var k=Math.min(1,(now-t0)/ms);el.scrollLeft=from+dist*ease(k);
+      if(k<1)el._gl=requestAnimationFrame(f);else el.classList.remove('gliding');})(t0);
+  }
   [].forEach.call(document.querySelectorAll('.reel,.polas,.chats'),function(el){
     var down=null,moved=false,lastX=0,lastT=0,v=0;
     el.addEventListener('pointerdown',function(e){
       if(e.pointerType!=='mouse'||e.button!==0||el.scrollWidth<=el.clientWidth+2)return;
+      cancelAnimationFrame(el._gl||0);
       down={x:e.clientX,s:el.scrollLeft,id:e.pointerId};moved=false;lastX=e.clientX;lastT=performance.now();v=0;
     });
     el.addEventListener('pointermove',function(e){
       if(!down||e.pointerId!==down.id)return;
       var dx=e.clientX-down.x;
-      if(!moved&&Math.abs(dx)>5){moved=true;el.classList.add('dragging');try{el.setPointerCapture(e.pointerId);}catch(_){}}
+      if(!moved&&Math.abs(dx)>5){moved=true;el.classList.add('gliding','dragging');try{el.setPointerCapture(e.pointerId);}catch(_){}}
       if(!moved)return;
       el.scrollLeft=down.s-dx;
-      var t=performance.now();v=v*0.75+0.25*(e.clientX-lastX)/Math.max(1,t-lastT);lastX=e.clientX;lastT=t;
+      var t=performance.now(),dt=Math.max(1,t-lastT);v=v*0.6+0.4*(e.clientX-lastX)/dt;lastX=e.clientX;lastT=t;
     });
     function up(){
       if(!down)return; down=null; if(!moved)return;
       el.classList.remove('dragging');
-      if(performance.now()-lastT>90)v=0;                              // held still before letting go: no throw
-      el.scrollBy({left:-Math.max(-4,Math.min(4,v))*240,behavior:'smooth'});
+      if(performance.now()-lastT>80)v=0;                                   // held still before letting go: no throw
+      var throwTo=el.scrollLeft-Math.max(-3.5,Math.min(3.5,v))*260;
+      glide(el,nearest(el,throwTo));
     }
     el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up);
     el.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
     el.addEventListener('dragstart',function(e){e.preventDefault();});
   });
+  return {glide:glide,nearest:nearest,snaps:snaps};
 })();
-/* reel arrows: move by two cards, smooth; disabled at the ends */
+/* reel arrows: two cards per press, same glide; disabled at the ends */
 (function(){
   var reel=document.getElementById('reel'); if(!reel)return;
   var btns=[].slice.call(document.querySelectorAll('.rbtn'));
-  function step(){var c=reel.querySelector('article');return c?(c.getBoundingClientRect().width+16)*2:600;}
   function sync(){var max=reel.scrollWidth-reel.clientWidth-2;btns.forEach(function(b){b.disabled=+b.dataset.d<0?reel.scrollLeft<=2:reel.scrollLeft>=max;});}
-  btns.forEach(function(b){b.addEventListener('click',function(){reel.scrollBy({left:+b.dataset.d*step(),behavior:'smooth'});});});
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var pts=rowGlide.snaps(reel),cur=rowGlide.nearest(reel,reel.scrollLeft),i=pts.indexOf(cur);
+    var j=Math.max(0,Math.min(pts.length-1,i+(+b.dataset.d)*2)),to=pts[j];
+    if(to===cur&&+b.dataset.d>0)to=reel.scrollWidth-reel.clientWidth;
+    rowGlide.glide(reel,to,520);
+  });});
   reel.addEventListener('scroll',sync,{passive:true}); addEventListener('resize',sync); sync();
 })();
 /* graduates' voices: play/pause, seek on the bar, live caption from the .vtt; starting one pauses the others */
