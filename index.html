@@ -993,6 +993,29 @@ requestAnimationFrame(frame);
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -12% 0px',threshold:0.12});
   els.forEach(function(e){io.observe(e)});
 })();
+/* community figures count up from zero once, together with their fade-in: a calm ease-out, no bounce.
+   The text stays final until the moment the count starts, so no-JS, reduced motion and screen readers get the real numbers. */
+(function(){
+  var grid=document.querySelector('.numgrid');
+  if(!grid||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var items=[].slice.call(grid.querySelectorAll('.num b')).map(function(b){var m=b.textContent.trim().match(/^(\D*)(\d+)(\D*)$/);return m&&{b:b,pre:m[1],n:+m[2],suf:m[3],fin:b.textContent};}).filter(Boolean);
+  var ease=function(t){return 1-Math.pow(1-t,4);};
+  var io=new IntersectionObserver(function(es){
+    if(!es[0].isIntersecting)return; io.disconnect();
+    var t0=performance.now();
+    items.forEach(function(it,i){it.b.textContent=it.pre+'0'+it.suf;it.delay=120+i*90;it.dur=it.n<10?900:1900;});
+    (function tick(now){
+      var running=false;
+      items.forEach(function(it){
+        var t=Math.min(1,Math.max(0,(now-t0-it.delay)/it.dur));
+        it.b.textContent=t>=1?it.fin:it.pre+Math.round(it.n*ease(t))+it.suf;
+        if(t<1)running=true;
+      });
+      if(running)requestAnimationFrame(tick);
+    })(t0);
+  },{rootMargin:'0px 0px -12% 0px',threshold:0.12});
+  io.observe(grid);
+})();
 </script>
 <script>
 /* cards: a soft highlight follows the cursor, the card lifts a little */
