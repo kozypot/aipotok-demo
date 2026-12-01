@@ -464,6 +464,34 @@ em.g{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 }
 .pola.wide{width:min(360px,80vw)}
 .pola.wide img{aspect-ratio:4/3}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* graduates' voices: real recordings with live captions; one plays at a time */
+.vhead{margin:64px 0 18px}
+.voices{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.vcard{position:relative;display:flex;flex-direction:column;gap:16px;padding:22px 20px 18px;background:#fff;border:1px solid var(--light-edge);border-radius:24px;color:var(--light-ink);transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.vcard.on{border-color:rgba(9,9,11,.18);box-shadow:0 14px 40px rgba(9,9,11,.08)}
+.vwho{display:flex;align-items:center;gap:12px}
+.vwho i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--display);font-style:normal;color:var(--light-ink);background:#F4F4F5}
+.vwho b{display:block;font:700 16px/1.2 var(--display);letter-spacing:-.01em}
+.vwho span{display:block;margin-top:2px;font-size:13px;color:var(--light-grey)}
+.vq{margin:0;flex:1;font:700 18px/1.3 var(--display);letter-spacing:-.015em}
+.vplay{display:flex;align-items:center;gap:12px}
+.vbtn{flex:none;width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--light-ink);color:#fff;cursor:pointer;transition:transform .2s var(--ease)}
+.vbtn:active{transform:scale(.93)}
+.vbtn svg{width:18px;height:18px}
+.vbtn .ipa,.vcard.on .vbtn .ip{display:none}.vcard.on .vbtn .ipa{display:block}
+.vbar{position:relative;flex:1;height:28px;cursor:pointer}
+.vbar::before,.vbar i{content:'';position:absolute;left:0;right:0;top:12px;height:4px;border-radius:4px}
+.vbar::before{background:rgba(9,9,11,.08)}
+.vbar i{background:var(--grad-light);transform-origin:left;transform:scaleX(0)}
+.vt{flex:none;min-width:34px;text-align:right;font:500 12px/1 var(--mono);color:var(--light-grey);font-variant-numeric:tabular-nums}
+.vcap{margin:0;min-height:2.9em;font:italic 400 15px/1.45 var(--serif);color:var(--light-grey)}
+@media (max-width:1100px){.voices{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+  .voices{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:0 24px 4px;scrollbar-width:none}
+  .voices::-webkit-scrollbar{display:none}
+  .vcard{flex:none;width:80vw;max-width:340px;scroll-snap-align:center}
+}
 </style>
 <script>(function(h,u){h.classList.add('js');/* phones and tablets get the floating CTA dock: glass on Apple, a calmer surface on Android */
 if(/iphone|ipad|ipod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))h.classList.add('ios','touch');
@@ -584,6 +612,37 @@ else if(/android/i.test(u))h.classList.add('android','touch');})(document.docume
       <article class="case rv"><b>1 минута</b><p>вместо суток на документы по сделке. Среди его AI-помощников есть юрист, который находит несоответствия в договорах.</p><span>Дмитрий Обоимов · агентство недвижимости «Цитадель» · Поток 5</span></article>
       <article class="case rv"><b>6000 человек</b><p>пользуются wellbeing-платформой на AI. Бот-пульс настроения работает круглосуточно.</p><span>Екатерина Боброва · HR, ГК «Самолёт» · Поток 1</span></article>
       <article class="case rv"><b>59 агентов</b><p>в цифровой команде. Ассистент провёл компанию через таможню к первой экспортной сделке.</p><span>Евгений Павлов · производство «Каскад» · Поток 5</span></article>
+    </div>
+    <div class="eyebrow vhead rv">Голоса выпускников</div>
+    <div class="voices rv" tabindex="0" aria-label="Голоса выпускников">
+      <article class="vcard" data-src="media/voice_tatyana" data-name="Татьяна" data-dur="33">
+        <div class="vwho"><i aria-hidden="true">Т</i><div><b>Татьяна</b><span>Эксперт · Поток 2</span></div></div>
+        <p class="vq">«Раньше рекомендации на&nbsp;следующий день, теперь дорожная карта в&nbsp;течение часа»</p>
+        <div class="vplay"><button type="button" class="vbtn" aria-pressed="false" aria-label="Слушать: Татьяна"><svg class="ip" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="ipa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><div class="vbar"><i></i></div><span class="vt">0:33</span></div>
+        <p class="vcap" aria-hidden="true"></p>
+        <p class="sr">Расшифровка: Даже элементарно я проводила раньше консультацию, консультация заканчивалась рекомендациями, планом действий. Сейчас у меня консультация заканчивается дорожной картой и инструментами, он формирует это сразу. Раньше я отправляла это в течение дня или на следующий день, а сейчас буквально в течение часа, и по горячим следам заходит сильно быстрее и легче.</p>
+      </article>
+      <article class="vcard" data-src="media/voice_oleg" data-name="Олег" data-dur="21">
+        <div class="vwho"><i aria-hidden="true">О</i><div><b>Олег</b><span>Собственник · Поток 2</span></div></div>
+        <p class="vq">«Сократили около 30&nbsp;% штата, а&nbsp;объём работы вырос»</p>
+        <div class="vplay"><button type="button" class="vbtn" aria-pressed="false" aria-label="Слушать: Олег"><svg class="ip" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="ipa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><div class="vbar"><i></i></div><span class="vt">0:21</span></div>
+        <p class="vcap" aria-hidden="true"></p>
+        <p class="sr">Расшифровка: Месяца три нет ни одного запроса о повышении зарплаты. Все очень рады, все берут проекты. Когда я пришёл на поток, мы сократили около 30% штата, и сейчас весь подъём взяла команда и спокойно делает.</p>
+      </article>
+      <article class="vcard" data-src="media/voice_grigoriy" data-name="Григорий" data-dur="23">
+        <div class="vwho"><i aria-hidden="true">Г</i><div><b>Григорий</b><span>Эксперт</span></div></div>
+        <p class="vq">«За ночь собрался продающий сайт под мои продукты»</p>
+        <div class="vplay"><button type="button" class="vbtn" aria-pressed="false" aria-label="Слушать: Григорий"><svg class="ip" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="ipa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><div class="vbar"><i></i></div><span class="vt">0:23</span></div>
+        <p class="vcap" aria-hidden="true"></p>
+        <p class="sr">Расшифровка: Я всё-таки больше про продажи, а сегодня ночью у меня пересобрался сайт, пока я спал: полностью Claude-ом продающий сайт под те продукты, которые у меня есть в продажах.</p>
+      </article>
+      <article class="vcard" data-src="media/voice_ilya" data-name="Илья" data-dur="35">
+        <div class="vwho"><i aria-hidden="true">И</i><div><b>Илья</b><span>Эксперт</span></div></div>
+        <p class="vq">«Сделал клиенту шлюз в&nbsp;1С, теперь думаю продавать его другим»</p>
+        <div class="vplay"><button type="button" class="vbtn" aria-pressed="false" aria-label="Слушать: Илья"><svg class="ip" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="ipa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><div class="vbar"><i></i></div><span class="vt">0:35</span></div>
+        <p class="vcap" aria-hidden="true"></p>
+        <p class="sr">Расшифровка: Я под клиента сделал такую штуку и думаю предлагать её как отдельное платное решение другим клиентам. Шлюз: Claude у него на компьютере определённым образом связан с базами 1С на моих серверах, и с проверками и ограничениями может анализировать всю информацию в этих базах.</p>
+      </article>
     </div>
     <figure class="quote rv"><blockquote>«На пятой встрече я разрыдалась. Claude за пять минут сверстал мне MVP-сайт прямо на встрече. Я три месяца откладывала это.»</blockquote><figcaption>Марина · предприниматель · Поток 1</figcaption></figure>
     <div class="chats rv" tabindex="0" aria-label="Отзывы из переписки">
@@ -1012,6 +1071,31 @@ requestAnimationFrame(frame);
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -12% 0px',threshold:0.12});
   els.forEach(function(e){io.observe(e)});
+})();
+/* graduates' voices: play/pause, seek on the bar, live caption from the .vtt; starting one pauses the others */
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.vcard')); if(!cards.length)return;
+  var current=null;
+  function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  function parse(t){var out=[];t.replace(/\r/g,'').split(/\n\n+/).forEach(function(b){var m=b.match(/(\d+):(\d+):(\d+(?:\.\d+)?)\s+-->\s+(\d+):(\d+):(\d+(?:\.\d+)?)[^\n]*\n([\s\S]+)/);if(m)out.push([m[1]*3600+m[2]*60+ +m[3],m[4]*3600+m[5]*60+ +m[6],m[7].trim()]);});return out;}
+  cards.forEach(function(c){
+    var btn=c.querySelector('.vbtn'),bar=c.querySelector('.vbar'),fill=bar.querySelector('i'),tm=c.querySelector('.vt'),cap=c.querySelector('.vcap'),total=+c.dataset.dur,a=null,cues=[];
+    function state(on){c.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');btn.setAttribute('aria-label',(on?'Пауза: ':'Слушать: ')+c.dataset.name);}
+    function tick(){var d=a.duration||total,t=a.currentTime;fill.style.transform='scaleX('+Math.min(1,t/d)+')';tm.textContent=fmt(t)+' / '+fmt(d);
+      var q='';for(var i=0;i<cues.length;i++){if(t>=cues[i][0]&&t<cues[i][1]){q=cues[i][2];break;}}if(q&&cap.textContent!==q)cap.textContent=q;}
+    function ensure(){
+      if(a)return; a=new Audio(c.dataset.src+'.m4a'); a.preload='auto';
+      fetch(c.dataset.src+'.vtt').then(function(r){return r.text();}).then(function(t){cues=parse(t);}).catch(function(){});
+      a.addEventListener('timeupdate',tick);
+      a.addEventListener('play',function(){if(current&&current!==a)current.pause();current=a;state(true);});
+      a.addEventListener('pause',function(){state(false);});
+      a.addEventListener('ended',function(){state(false);a.currentTime=0;fill.style.transform='scaleX(0)';tm.textContent=fmt(a.duration||total);cap.textContent='';});
+    }
+    btn.addEventListener('click',function(){ensure();if(a.paused)a.play().catch(function(){});else a.pause();});
+    bar.addEventListener('click',function(e){ensure();var r=bar.getBoundingClientRect(),p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+      var go=function(){a.currentTime=p*(a.duration||total);tick();if(a.paused)a.play().catch(function(){});};
+      if(a.readyState>=1)go();else a.addEventListener('loadedmetadata',go,{once:true});});
+  });
 })();
 /* community figures count up from zero once, together with their fade-in: a calm ease-out, no bounce.
    The text stays final until the moment the count starts, so no-JS, reduced motion and screen readers get the real numbers. */
