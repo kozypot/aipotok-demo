@@ -453,6 +453,17 @@ em.g{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
   .chap .role{flex:none}
 }
 @media (pointer:coarse){.logo{padding:7px 0;margin:-7px 0}}
+/* real messages from the channel: screenshots as they are, in quiet cards; a swipeable row on phones */
+.chats{display:grid;grid-template-columns:1.15fr 1fr 1fr;align-items:start;gap:18px;margin:44px 0 0}
+.chats img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--light-edge);background:#fff}
+.chatnote{margin:14px 0 0;font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--light-grey);text-align:center}
+@media (max-width:760px){
+  .chats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:36px -24px 0;padding:0 24px 4px;scrollbar-width:none}
+  .chats::-webkit-scrollbar{display:none}
+  .chats img{flex:none;width:82vw;max-width:360px;scroll-snap-align:center}
+}
+.pola.wide{width:min(360px,80vw)}
+.pola.wide img{aspect-ratio:4/3}
 </style>
 <script>(function(h,u){h.classList.add('js');/* phones and tablets get the floating CTA dock: glass on Apple, a calmer surface on Android */
 if(/iphone|ipad|ipod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))h.classList.add('ios','touch');
@@ -570,11 +581,17 @@ else if(/android/i.test(u))h.classList.add('android','touch');})(document.docume
       <article class="case rv"><b>816 000 ₽</b><p>в год нашла за один вечер аудита. Столько уходило на рекламу впустую.</p><span>Марианна Рассказчикова · салон аренды платьев · Поток 2</span></article>
       <article class="case rv"><b>31 инструмент</b><p>за месяц. Студия пятый месяц подряд в прибыли.</p><span>Ольга Белинская · сеть женских студий фитнеса · Поток 2</span></article>
       <article class="case rv"><b>0 ₽</b><p>подрядчикам и разработчикам за месяц. Нужные инструменты собирает сама за вечер.</p><span>Ригина Гордеева · агентство недвижимости «безФильтров» · Поток 3</span></article>
-      <article class="case rv"><b>17 чатов</b><p>слушает помощник и приносит заявки. Новый клиент появился ещё во время потока.</p><span>Елена Тюрина · управленческий учёт в 1С · Поток 2</span></article>
+      <article class="case rv"><b>1 минута</b><p>вместо суток на документы по сделке. Среди его AI-помощников есть юрист, который находит несоответствия в договорах.</p><span>Дмитрий Обоимов · агентство недвижимости «Цитадель» · Поток 5</span></article>
       <article class="case rv"><b>6000 человек</b><p>пользуются wellbeing-платформой на AI. Бот-пульс настроения работает круглосуточно.</p><span>Екатерина Боброва · HR, ГК «Самолёт» · Поток 1</span></article>
-      <article class="case rv"><b>8 проектов</b><p>в одной системе. Раньше было три, и держались они на силе воли.</p><span>Константин Ефимов · TechLead · Поток 1</span></article>
+      <article class="case rv"><b>59 агентов</b><p>в цифровой команде. Ассистент провёл компанию через таможню к первой экспортной сделке.</p><span>Евгений Павлов · производство «Каскад» · Поток 5</span></article>
     </div>
     <figure class="quote rv"><blockquote>«На пятой встрече я разрыдалась. Claude за пять минут сверстал мне MVP-сайт прямо на встрече. Я три месяца откладывала это.»</blockquote><figcaption>Марина · предприниматель · Поток 1</figcaption></figure>
+    <div class="chats rv" tabindex="0" aria-label="Отзывы из переписки">
+      <img src="img/chat-1.webp" width="800" height="544" loading="lazy" alt="Сообщение участницы: «Я хоть пока ничего сложного ещё не собирала, только скиллы и простую автоматизацию для работы, но уже прям в разы быстрее стала, и процессы легче закрываются, меньше стресса! Короче, эта штука просто перевернула мой мир. Восторг!»">
+      <img src="img/chat-2.webp" width="702" height="276" loading="lazy" alt="Сообщение Елены в чате AI-Потока команды «Школа Макарун»: «Ну всё, меня теперь не остановить»">
+      <img src="img/chat-3.webp" width="800" height="342" loading="lazy" alt="Сообщение после встречи: «Александр, спасибо большое за встречу! Было очень круто. Я действительно многое понял и по-другому посмотрел на сегодняшний срез AI. Организация у тебя на высшем уровне!»">
+    </div>
+    <p class="chatnote rv">Из переписки. Александр публиковал эти сообщения в своём канале.</p>
     <p class="center rv"><a class="link" href="https://ikigai-community.com/aipotok/wall/" target="_blank" rel="noopener">Вся стена выпускников</a></p>
   </div>
 </section>
@@ -588,7 +605,7 @@ else if(/android/i.test(u))h.classList.add('android','touch');})(document.docume
       <p class="rv">С апреля 2026 года собирает себе цифровую команду. Сам, без программирования. Сейчас в ней больше 130 агентов, и они ведут оба его бизнеса. На встречах открыт его рабочий экран, слайдов нет.</p>
       <blockquote class="mission rv">Человеку нужен человек. ИИ берёт на себя рутину, чтобы оставалось время на любимое дело и своих людей.</blockquote>
       <div class="clients rv"><span>С ними работал его контакт-центр</span>
-        <div class="logos"><img src="img/wildberries.svg" alt="Wildberries" height="18" loading="lazy"><img class="mono" src="img/vk-mono.svg" alt="VK" height="18" loading="lazy"><img src="img/yandex.svg" alt="Яндекс" height="24" loading="lazy"></div></div>
+        <div class="logos"><img src="img/wildberries.svg" alt="Wildberries" height="18" loading="lazy"><img class="mono" src="img/vk-mono.svg" alt="VK" height="18" loading="lazy"><img src="img/yandex.svg" alt="Яндекс" height="24" loading="lazy"><img src="img/skillbox.svg" alt="Skillbox" height="17" loading="lazy"><img class="mono" src="img/raiffeisen-mono.svg" alt="Райффайзенбанк" height="22" loading="lazy"><img src="img/skyeng.png" alt="Skyeng" height="18" loading="lazy"></div></div>
       <a class="podcast rv" href="https://youtu.be/QLwYuva7Fek" target="_blank" rel="noopener"><img src="img/podcast.webp" alt="Александр Кузнецов в подкасте «Человеку нужен человек»" width="800" height="450" loading="lazy"><span><b>Подкаст «Человеку нужен человек»</b><span>В гостях у Варвары Орловой: от прежнего бизнеса к новой философии жизни</span></span></a>
     </div>
   </div>
@@ -601,8 +618,11 @@ else if(/android/i.test(u))h.classList.add('android','touch');})(document.docume
   </div>
   <div class="polas rv" tabindex="0" aria-label="Фото со встреч">
     <figure class="pola"><img src="img/pola-zavadskih-2.webp" alt="Александр Кузнецов и Андрей Завадских в Доме предпринимателя" width="520" height="600" loading="lazy"><figcaption><b>Андрей Завадских</b><span>CEO Точка Банка</span></figcaption></figure>
+    <figure class="pola wide"><img src="img/pola-graduation.webp" alt="Выпускники второго AI-Потока с Александром Кузнецовым" width="600" height="450" loading="lazy"><figcaption><b>Выпускной AI-Потока 2</b><span>SOK Рыбаков Тауэр, Москва</span></figcaption></figure>
     <figure class="pola"><img src="img/pola-kravtsov.webp" alt="Александр Кузнецов и Александр Кравцов" width="520" height="604" loading="lazy"><figcaption><b>Александр Кравцов</b><span>«Экспедиция»</span></figcaption></figure>
+    <figure class="pola"><img src="img/pola-breakfast.webp" alt="Предприниматели за длинным столом на завтраке Икигай" width="520" height="600" loading="lazy"><figcaption><b>Завтрак Икигай</b><span>ноябрь 2026</span></figcaption></figure>
     <figure class="pola"><img src="img/pola-tokovinin.webp" alt="Александр Кузнецов и Михаил Токовинин" width="520" height="621" loading="lazy"><figcaption><b>Михаил Токовинин</b><span>amoCRM</span></figcaption></figure>
+    <figure class="pola wide"><img src="img/pola-dubai.webp" alt="Участники завтрака Икигай в Дубае" width="800" height="600" loading="lazy"><figcaption><b>Завтрак Икигай в Дубае</b><span>«AI-инициация»</span></figcaption></figure>
     <figure class="pola"><img src="img/pola-avin.webp" alt="Александр Кузнецов и Евгений Авин" width="520" height="617" loading="lazy"><figcaption><b>Евгений Авин</b><span>«Клаустрофобия»</span></figcaption></figure>
     <figure class="pola"><img src="img/pola-nabiullin.webp" alt="Александр Кузнецов и Ильназ Набиуллин" width="520" height="606" loading="lazy"><figcaption><b>Ильназ Набиуллин</b><span>INBRAND</span></figcaption></figure>
   </div>
