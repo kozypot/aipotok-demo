@@ -502,6 +502,12 @@ em.g{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .reel .qcard{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:30px 26px 24px;border-radius:28px;background:var(--light-ink);color:#fff}
 .reel .qcard p{margin:0;font:italic 400 22px/1.35 var(--serif);letter-spacing:-.005em}
 .reel .qcard span{font:500 12px/1.4 var(--mono);letter-spacing:.02em;color:rgba(255,255,255,.6)}
+/* a light scroll line under the reel: shows where you are; drag it, or click to jump */
+.rtrack{position:relative;height:26px;margin:14px 0 0;cursor:pointer;touch-action:none}
+.rtrack::before{content:'';position:absolute;left:0;right:0;top:12px;height:2px;border-radius:2px;background:rgba(9,9,11,.08);transition:height .2s var(--ease),top .2s var(--ease)}
+.rtrack i{position:absolute;left:0;top:11px;height:4px;min-width:40px;border-radius:4px;background:rgba(9,9,11,.32);transition:height .2s var(--ease),top .2s var(--ease),background .2s var(--ease)}
+.rtrack:hover::before,.rtrack.drag::before{top:11px;height:4px}
+.rtrack:hover i,.rtrack.drag i{top:10px;height:6px;background:rgba(9,9,11,.55)}
 @media (hover:hover) and (pointer:fine){.reel,.polas{cursor:grab}}
 .gliding{scroll-snap-type:none!important}
 .reel.dragging,.polas.dragging,.chats.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
@@ -677,6 +683,7 @@ else if(/android/i.test(u))h.classList.add('android','touch');})(document.docume
       <article class="case c4"><b>Авторский метод</b><p>собран в AI-команду и оформлен как актив. Начата книга.</p><span>Олеся Васильченко · психология достижений · Поток 1</span></article>
   </div>
   <div class="wrap">
+    <div class="rtrack" id="rtrack" role="scrollbar" aria-controls="reel" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Прокрутка историй"><i></i></div>
     <figure class="quote rv"><blockquote>«На пятой встрече я разрыдалась. Claude за пять минут сверстал мне MVP-сайт прямо на встрече. Я три месяца откладывала это.»</blockquote><figcaption>Марина · предприниматель · Поток 1</figcaption></figure>
     <div class="chats rv" tabindex="0" aria-label="Отзывы из переписки">
       <img src="img/chat-1.webp" width="800" height="544" loading="lazy" alt="Сообщение участницы: «Я хоть пока ничего сложного ещё не собирала, только скиллы и простую автоматизацию для работы, но уже прям в разы быстрее стала, и процессы легче закрываются, меньше стресса! Короче, эта штука просто перевернула мой мир. Восторг!»">
@@ -1168,6 +1175,25 @@ window.rowGlide=(function(){
     rowGlide.glide(reel,to,520);
   });});
   reel.addEventListener('scroll',sync,{passive:true}); addEventListener('resize',sync); sync();
+})();
+/* scroll line under the reel */
+(function(){
+  var reel=document.getElementById('reel'),tr=document.getElementById('rtrack'); if(!reel||!tr)return;
+  var th=tr.querySelector('i'),drag=null;
+  function geo(){var W=tr.clientWidth,max=Math.max(1,reel.scrollWidth-reel.clientWidth),tw=Math.max(40,W*reel.clientWidth/reel.scrollWidth);return {W:W,max:max,tw:tw};}
+  function draw(){var g=geo(),k=reel.scrollLeft/g.max;th.style.width=g.tw+'px';th.style.transform='translateX('+(k*(g.W-g.tw))+'px)';tr.setAttribute('aria-valuenow',Math.round(k*100));}
+  reel.addEventListener('scroll',draw,{passive:true}); addEventListener('resize',draw); draw();
+  tr.addEventListener('pointerdown',function(e){
+    var g=geo(),r=tr.getBoundingClientRect(),x=e.clientX-r.left,thx=reel.scrollLeft/g.max*(g.W-g.tw);
+    cancelAnimationFrame(reel._gl||0);
+    if(x<thx||x>thx+g.tw){                        // click beside the thumb: centre it there and glide
+      var k=Math.max(0,Math.min(1,(x-g.tw/2)/(g.W-g.tw)));rowGlide.glide(reel,rowGlide.nearest(reel,k*g.max));return;}
+    drag={x:e.clientX,s:reel.scrollLeft,id:e.pointerId}; tr.classList.add('drag'); reel.classList.add('gliding');
+    try{tr.setPointerCapture(e.pointerId);}catch(_){} e.preventDefault();
+  });
+  tr.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var g=geo();reel.scrollLeft=drag.s+(e.clientX-drag.x)*g.max/Math.max(1,g.W-g.tw);});
+  function up(){if(!drag)return;drag=null;tr.classList.remove('drag');rowGlide.glide(reel,rowGlide.nearest(reel,reel.scrollLeft),360);}
+  tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);tr.addEventListener('lostpointercapture',up);
 })();
 /* graduates' voices: play/pause, seek on the bar, live caption from the .vtt; starting one pauses the others */
 (function(){
