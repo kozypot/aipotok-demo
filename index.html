@@ -12,12 +12,12 @@
 <meta property="og:image" content="https://kozypot.github.io/aipotok-demo/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#07080d">
+<meta name="theme-color" content="#06070A">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@300;700;800&family=Source+Serif+4:ital,wght@1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Apple-like scroll story: black stage, system type (SF Pro on Apple devices), one idea per screen,
    colour only from the Ikigai logo and only inside the scene. Glass surfaces for header, sheet and the iPhone CTA. */
@@ -367,6 +367,82 @@ html.ios body.sheet-open .dock{transform:translate(-50%,140%)}
   .sec .lead{margin-bottom:34px}
 }
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.msg{opacity:1;transform:none;transition:none}}
+
+/* ================= AI-Поток brandbook v1 (27.10.2026): tokens, type, elements ================= */
+:root{
+  --bg:#06070A; --tint:#101318; --surface:#12151A; --ink:#EEF0F3;
+  --grey:rgba(238,240,243,.62); --grey2:rgba(238,240,243,.84); --line:rgba(255,255,255,.10); --edge:rgba(255,255,255,.06);
+  --light:#FAFAF9; --light-tint:#F4F4F5; --light-ink:#09090B; --light-grey:rgba(9,9,11,.62); --light-edge:rgba(9,9,11,.08);
+  --gold:#F9C352; --teal:#3DA7D0; --violet:#9A68B4; --pink:#5DB68D; --orange:#E97B73;
+  --grad:linear-gradient(135deg,#6CC3E6 0%,#BE98D8 50%,#F4968F 100%);
+  --grad-light:linear-gradient(135deg,#3DA7D0 0%,#9A68B4 50%,#E97B73 100%);
+  --grad-warm:linear-gradient(135deg,#F9C352 0%,#E97B73 50%,#DE668E 100%);
+  --grad-signature:linear-gradient(135deg,#3DA7D0 0%,#9A68B4 50%,#E97B73 100%);
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --display:'Inter Tight','Inter',-apple-system,system-ui,sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Consolas,monospace;
+  --glow-dark:radial-gradient(60% 55% at 22% 30%,rgba(61,167,208,.55),transparent 70%),radial-gradient(55% 60% at 78% 62%,rgba(154,104,180,.55),transparent 72%),radial-gradient(45% 45% at 62% 18%,rgba(233,123,115,.42),transparent 70%);
+}
+html,body{background:var(--bg)}
+body{font-family:var(--font);letter-spacing:-.011em;color:var(--ink)}
+.glow{position:absolute;inset:0;background:var(--glow-dark);opacity:1;pointer-events:none}
+.sticky{background:var(--bg)}
+
+/* type */
+.chap h1,.chap h2,.sec h2,.sec h3,.card h3,.plan h3,.weeks h3,.trust h3,.logo,.sheet h3{font-family:var(--display)}
+.chap h1{font-weight:800;letter-spacing:-.045em;line-height:.96}
+.chap h2,.sec h2{font-weight:700;letter-spacing:-.025em;line-height:1.02}
+.sec h3,.card h3,.plan h3,.weeks h3,.trust h3,.sheet h3{font-weight:700;letter-spacing:-.02em}
+.logo{font-weight:700;letter-spacing:-.02em}
+.logo span{color:var(--gold)}
+em.g{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;padding-right:.04em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec.light em.g{background:var(--grad-light);-webkit-background-clip:text;background-clip:text}
+.sec .lead,.chap p{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.005em}
+.sec.light .lead{color:rgba(9,9,11,.72)}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin:0 0 18px}
+.sec.light .eyebrow{color:var(--light-grey)}
+.final .eyebrow{text-align:center}
+.chap .step{font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;padding:9px 16px;color:rgba(238,240,243,.84)}
+.weeks .n,.case span,.foot{font-family:var(--mono)}
+.weeks .n{letter-spacing:.06em;color:rgba(238,240,243,.42)}
+.case span{font-size:12px;letter-spacing:.02em}
+.foot{font-size:12px;letter-spacing:.06em}
+.foot .logo.small{font-family:var(--display);letter-spacing:-.02em}
+
+/* big numbers: Inter Tight 300, warm gradient (brandbook) */
+.num b{font-family:var(--display);font-weight:300;letter-spacing:-.045em;background:var(--grad-warm);-webkit-background-clip:text;background-clip:text;color:transparent}
+.case b{font-family:var(--display);font-weight:300;letter-spacing:-.045em;font-size:clamp(34px,3.6vw,46px);color:var(--light-ink)}
+.plan .price{font-family:var(--display);font-weight:300;letter-spacing:-.04em;font-size:34px}
+
+/* surfaces: tint + hairline, no shadows */
+.sec.light{background:var(--light);color:var(--light-ink)}
+.card,.case{background:#fff;border:1px solid var(--light-edge);box-shadow:none;border-radius:28px}
+.plan{background:var(--tint);box-shadow:none;border:1px solid var(--edge);border-radius:28px}
+.plan.best{background:linear-gradient(180deg,rgba(154,104,180,.16),rgba(16,19,24,1) 70%);border:1px solid rgba(190,152,216,.45);box-shadow:none}
+.plan.best .pill{background:var(--grad-signature);color:#fff}
+.plan .badge{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;font-size:10.5px}
+.casegrid .case:nth-child(4n+1){--c:#3DA7D0}.casegrid .case:nth-child(4n+2){--c:#9A68B4}.casegrid .case:nth-child(4n+3){--c:#5DB68D}.casegrid .case:nth-child(4n+4){--c:#E97B73}
+.sec.light .hl:hover{box-shadow:none;border-color:rgba(9,9,11,.16)}
+.hl::before{background:radial-gradient(320px circle at var(--hx,50%) var(--hy,50%),rgba(154,104,180,.10),transparent 65%)}
+.qa details{border-color:var(--light-edge)!important}
+.final{background:var(--glow-dark),var(--bg)}
+.phone{background:#151920;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),0 40px 90px -20px rgba(154,104,180,.4),0 30px 60px rgba(0,0,0,.6)}
+.phone::before{background:radial-gradient(300px circle at calc(var(--mx) + 70px) calc(var(--my) + 70px),rgba(61,167,208,.55),rgba(154,104,180,.32) 45%,transparent 72%)}
+.ph-av{background:var(--grad-signature)}
+.mission{border-image:var(--grad-signature) 1;font-family:var(--serif);font-style:italic;font-weight:400}
+.top.lite{background:rgba(250,250,249,.74)!important}
+.light .link,.sec.light .link,.cases .link{color:#2F7FB0}
+.quote blockquote{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.portrait{aspect-ratio:3/4;object-position:50% 20%;max-height:680px}
+.podcast{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;margin-top:26px;padding:10px;border-radius:20px;background:var(--tint);border:1px solid var(--edge);transition:border-color .3s,transform .4s var(--ease-out)}
+.podcast:hover{border-color:rgba(255,255,255,.18);transform:translateY(-2px)}
+.podcast img{width:132px;height:74px;object-fit:cover;border-radius:12px}
+.podcast b{display:block;font:700 16px/1.25 var(--display);letter-spacing:-.015em;color:var(--ink)}
+.podcast span span{display:block;margin-top:3px;font-size:13px;color:var(--grey)}
+.pill{font-family:var(--font)}
+.logos img{opacity:.7}
 </style>
 <script>document.documentElement.classList.add('js');/* Apple devices get iOS touches (glass dock, no centred nav) */
 if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');</script>
@@ -374,41 +450,35 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 </head>
 <body>
 <header class="top" id="top">
-  <a class="logo" href="#" aria-label="Икигай · AI·Поток"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs>
-<linearGradient id="mg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a98bff"/><stop offset="1" stop-color="#f17cb6"/></linearGradient>
-<linearGradient id="mg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#62cfe0"/><stop offset="1" stop-color="#a98bff"/></linearGradient>
-<linearGradient id="mg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f17cb6"/><stop offset="1" stop-color="#ffa35a"/></linearGradient>
-<linearGradient id="mg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa35a"/><stop offset="1" stop-color="#a98bff"/></linearGradient>
-<radialGradient id="mgc"><stop offset="0" stop-color="#fff3c9"/><stop offset=".45" stop-color="#e9bf6b"/><stop offset="1" stop-color="#e9bf6b" stop-opacity="0"/></radialGradient></defs>
-<g fill="none" stroke-width="1.6"><circle cx="20" cy="12.5" r="9" stroke="url(#mg1)"/><circle cx="12.5" cy="20" r="9" stroke="url(#mg2)"/><circle cx="27.5" cy="20" r="9" stroke="url(#mg3)"/><circle cx="20" cy="27.5" r="9" stroke="url(#mg4)"/></g>
-<circle cx="20" cy="20" r="4.2" fill="url(#mgc)"/></svg><b class="word">AI<span>·</span>Поток</b></a>
+  <a class="logo" href="#" aria-label="Икигай · AI·Поток"><svg class="mark" viewBox="16 16 73.3 73.3" aria-hidden="true"><path d="M17.550 40.650A23.100 23.100 0 1 0 63.750 40.650A23.100 23.100 0 1 0 17.550 40.650ZM19.750 40.650A20.900 20.900 0 1 0 61.550 40.650A20.900 20.900 0 1 0 19.750 40.650Z" fill="#3DA7D0" fill-opacity="0.85" fill-rule="evenodd"/><path d="M41.550 40.650A23.100 23.100 0 1 0 87.750 40.650A23.100 23.100 0 1 0 41.550 40.650ZM43.750 40.650A20.900 20.900 0 1 0 85.550 40.650A20.900 20.900 0 1 0 43.750 40.650Z" fill="#9A68B4" fill-opacity="0.85" fill-rule="evenodd"/><path d="M17.550 64.650A23.100 23.100 0 1 0 63.750 64.650A23.100 23.100 0 1 0 17.550 64.650ZM19.750 64.650A20.900 20.900 0 1 0 61.550 64.650A20.900 20.900 0 1 0 19.750 64.650Z" fill="#5DB68D" fill-opacity="0.85" fill-rule="evenodd"/><path d="M41.550 64.650A23.100 23.100 0 1 0 87.750 64.650A23.100 23.100 0 1 0 41.550 64.650ZM43.750 64.650A20.900 20.900 0 1 0 85.550 64.650A20.900 20.900 0 1 0 43.750 64.650Z" fill="#E97B73" fill-opacity="0.85" fill-rule="evenodd"/><circle cx="52.650" cy="52.650" r="6.000" fill="#F9C352"/></svg><b class="word">AI<span>·</span>Поток</b></a>
   <nav aria-label="Разделы"><a href="#how">Как это работает</a><a href="#cases">Кейсы</a><a href="#prices">Форматы и цены</a><a href="#alexandr">Александр</a></nav>
   <a class="pill white sm" href="#prices">Хочу в поток</a>
 </header>
 
 <section class="stage" id="stage">
   <div class="sticky">
+    <div class="glow" id="glow" aria-hidden="true"></div>
     <canvas id="gl" aria-hidden="true"></canvas>
 
     <div class="chap first on" data-chap="0">
-      <h1>Второй мозг для&nbsp;твоего <span class="g">бизнеса</span>.</h1>
+      <h1>Второй мозг для&nbsp;твоего <em class="g">бизнеса</em>.</h1>
       <p>Пять недель в небольшой группе. Ты соберёшь систему, которая помнит твоё дело и&nbsp;работает вместе с&nbsp;AI-командой.</p>
       <div class="act"><a class="pill white lg" href="#prices">Хочу в поток</a><a class="link" href="#go">Спросить Эми голосом</a></div>
     </div>
     <div class="chap" data-chap="1">
       <div class="step">Неделя 1</div>
-      <h2>Сначала <span class="g">память</span>.</h2>
+      <h2>Сначала <em class="g">память</em>.</h2>
       <p>Заметки, чаты, клиенты и решения собираются в одну систему. Она знает контекст, поэтому утром не нужно объяснять всё заново.</p>
     </div>
     <div class="chap" data-chap="2">
       <div class="step">Недели 2–4</div>
-      <h2>Потом <span class="g">команда</span>.</h2>
+      <h2>Потом <em class="g">команда</em>.</h2>
       <p>Шесть AI-помощников берут на себя рутину. Нажми на любого из них, чтобы узнать, что он делает.</p>
       <div class="roles act" id="roles"></div>
     </div>
     <div class="chap" data-chap="3">
       <div class="step">Неделя 5</div>
-      <h2>И <span class="g">совет директоров</span>.</h2>
+      <h2>И совет <em class="g">директоров</em>.</h2>
       <p>Перед важным решением система разбирает его с нескольких сторон на твоих данных. Решаешь всё равно ты.</p>
       <div class="act"><a class="pill white lg" href="#prices">Собрать свою систему</a></div>
     </div>
@@ -434,7 +504,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 <section class="sec dark product">
   <div class="wrap split">
     <div class="txt">
-      <h2 class="rv">Утро начинается <span class="g">со&nbsp;сводки</span>.</h2>
+      <div class="eyebrow rv">Ассистент в Telegram</div><h2 class="rv">Утро начинается со&nbsp;<em class="g">сводки</em>.</h2>
       <p class="rv">Ассистент в Telegram сам присылает брифинг: встречи, новые заявки и черновики, которые ждут проверки. Задачи ему можно давать голосом, пока ты за рулём или между встречами.</p>
       <p class="small rv">Пример экрана. Настоящие скриншоты возьмём из системы Александра.</p>
     </div>
@@ -451,7 +521,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec light who">
   <div class="wrap">
-    <h2 class="rv">Для тех, кто ведёт <span class="g">своё дело</span>.</h2>
+    <div class="eyebrow rv">Для кого</div><h2 class="rv">Для тех, кто ведёт своё <em class="g">дело</em>.</h2>
     <p class="lead rv">В основном здесь не программисты: собственники, эксперты и руководители.</p>
     <div class="cards3">
       <article class="card rv"><h3>Собственник бизнеса</h3>
@@ -469,7 +539,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec dark program" id="how">
   <div class="wrap">
-    <h2 class="rv">Пять недель, <span class="g">по слою в неделю</span>.</h2>
+    <div class="eyebrow rv">Путь</div><h2 class="rv">Пять недель, по слою в&nbsp;<em class="g">неделю</em>.</h2>
     <p class="lead rv">Встреча раз в неделю, два часа. Между встречами 3–5 часов своей работы в удобное время. Все встречи в записи.</p>
     <ol class="weeks">
       <li class="rv"><span class="n">00</span><div><h3>До старта</h3><p>Две встречи: общая концепция и техническая настройка. Техэксперт на связи, семь коротких видео.</p><p class="res">Всё установлено, AI видит твои файлы.</p></div></li>
@@ -484,7 +554,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec light cases" id="cases">
   <div class="wrap">
-    <h2 class="rv">Что получилось <span class="g">у выпускников</span>.</h2>
+    <div class="eyebrow rv">Кейсы и голоса</div><h2 class="rv">Что получилось у&nbsp;<em class="g">выпускников</em>.</h2>
     <div class="casegrid">
       <article class="case rv"><b>816 000 ₽</b><p>в год нашла за один вечер аудита. Столько уходило на рекламу впустую.</p><span>Марианна Рассказчикова · салон аренды платьев · Поток 2</span></article>
       <article class="case rv"><b>31 инструмент</b><p>за месяц. Студия пятый месяц подряд в прибыли.</p><span>Ольга Белинская · сеть женских студий фитнеса · Поток 2</span></article>
@@ -500,21 +570,22 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec dark guide" id="alexandr">
   <div class="wrap split">
-    <img class="portrait rv" src="img/alexandr.webp" alt="Александр Кузнецов" width="900" height="583" loading="lazy">
+    <img class="portrait rv" src="img/alexandr-portrait.webp" alt="Александр Кузнецов" width="720" height="960" loading="lazy">
     <div class="txt">
-      <h2 class="rv">Александр <span class="g">Кузнецов</span>.</h2>
+      <div class="eyebrow rv">Проводник</div><h2 class="rv">Александр <em class="g">Кузнецов</em>.</h2>
       <p class="rv">Предприниматель с 2013 года. Начинал в небольшом городе с контакт-центра InteractiveCenter и вырастил команду больше 250 человек. Тринадцать лет без отдела продаж: клиенты приходили по рекомендации.</p>
       <p class="rv">С апреля 2026 года собирает себе цифровую команду. Сам, без программирования. Сейчас в ней больше 130 агентов, и они ведут оба его бизнеса. На встречах открыт его рабочий экран, слайдов нет.</p>
       <blockquote class="mission rv">Человеку нужен человек. ИИ берёт на себя рутину, чтобы оставалось время на любимое дело и своих людей.</blockquote>
       <div class="clients rv"><span>С ними работал его контакт-центр</span>
         <div class="logos"><img src="img/wildberries.svg" alt="Wildberries" height="18" loading="lazy"><img class="mono" src="img/vk-mono.svg" alt="VK" height="18" loading="lazy"><img src="img/yandex.svg" alt="Яндекс" height="24" loading="lazy"></div></div>
+      <a class="podcast rv" href="https://youtu.be/QLwYuva7Fek" target="_blank" rel="noopener"><img src="img/podcast.webp" alt="Александр Кузнецов в подкасте «Человеку нужен человек»" width="800" height="450" loading="lazy"><span><b>Подкаст «Человеку нужен человек»</b><span>В гостях у Варвары Орловой: от прежнего бизнеса к новой философии жизни</span></span></a>
     </div>
   </div>
 </section>
 
 <section class="sec light people">
   <div class="wrap">
-    <h2 class="rv">Икигай сводит <span class="g">с сильными людьми</span>.</h2>
+    <div class="eyebrow rv">Сообщество Икигай</div><h2 class="rv">Икигай сводит с сильными <em class="g">людьми</em>.</h2>
     <p class="lead rv">Сообщество, которое Александр собрал с мая 2025 года. Завтраки, встречи и знакомства с теми, кто строит большие компании.</p>
   </div>
   <div class="polas rv" tabindex="0" aria-label="Фото со встреч">
@@ -528,7 +599,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec dark prices" id="prices">
   <div class="wrap">
-    <h2 class="rv">Выбери <span class="g">формат</span>.</h2>
+    <div class="eyebrow rv">Форматы</div><h2 class="rv">Выбери <em class="g">формат</em>.</h2>
     <p class="lead rv">Даты старта пока нет. Откликнись, и мы напишем тебе первому, когда соберём группу.</p>
     <div class="plans">
       <article class="plan rv"><h3>Сам, в своём темпе</h3><p>Видеомодули и пошаговые материалы: техническая настройка и второй мозг.</p><ul><li>Доступ к платформе на 6 месяцев</li><li>Без группы и живых встреч</li></ul><b class="price">60 000 ₽</b><a class="pill ghostline" href="#go">Откликнуться</a></article>
@@ -547,7 +618,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec light faq">
   <div class="wrap narrow">
-    <h2 class="rv">Вопросы <span class="g">до отклика</span>.</h2>
+    <div class="eyebrow rv">Вопросы</div><h2 class="rv">Вопросы до <em class="g">отклика</em>.</h2>
     <div class="qa">
       <details class="rv"><summary>Я совсем не технарь. Получится?</summary><p>Сюда приходят собственники и эксперты, разработчиков почти нет. Техстарт делаем вместе с техэкспертом, код пишет AI. От тебя нужно понимать своё дело и уметь сказать, что нужно. Честно: первую неделю бывает непонятно, понимание обычно приходит на третьей.</p></details>
       <details class="rv"><summary>А если заблокируют сервис или аккаунт?</summary><p>Система живёт у тебя в двух местах: на компьютере и на твоём сервере, плюс резервная копия каждую ночь. Модель можно заменить: подключаешь другую и работаешь дальше на своих же файлах.</p></details>
@@ -564,7 +635,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacInte
 
 <section class="sec dark final" id="go">
   <div class="wrap narrow center">
-    <h2 class="rv">Откликнись, и Александр <span class="g">напишет первым</span>.</h2>
+    <div class="eyebrow rv">Набор без даты</div><h2 class="rv">Откликнись, и Александр напишет <em class="g">первым</em>.</h2>
     <p class="lead rv">Отклик ни к чему не обязывает. Расскажешь задачу, подберём формат, дальше решаешь ты.</p>
     <div class="act rv"><a class="pill white lg" href="#prices">Хочу в поток</a><a class="link" href="#prices">Сначала поговорить</a></div>
   </div>
@@ -595,12 +666,12 @@ import * as THREE from 'three';
 
 /* ---------- the AI team: only what the current page's cases actually describe ---------- */
 const ROLES = [
-  { name: 'Ассистент в Telegram', color: '#62cfe0', lead: 'Принимает задачи голосом, ставит встречи и утром сам присылает брифинг.', tags: ['Telegram', 'Почта', 'Календарь'], case: 'Риэлтор Александр Дьяченко ставит встречи и задачи голосовыми, утром получает брифинг.' },
-  { name: 'Маркетолог', color: '#a98bff', lead: 'Пишет посты и коммерческие предложения твоим голосом по материалам из системы.', tags: ['Второй мозг', 'Твои тексты', 'База клиентов'], case: 'У эксперта черновик КП и пост готовы через час после созвона, остаётся только поправить.' },
-  { name: 'Финансист', color: '#f17cb6', lead: 'Разбирает расходы и показывает, куда уходят деньги.', tags: ['Выгрузки из банка', 'Таблицы', '1С'], case: 'Владелица салона аренды платьев за вечер нашла 816 000 ₽ в год, которые уходили на рекламу впустую.' },
-  { name: 'Редактор', color: '#ffa35a', lead: 'Доводит черновики до готового текста в твоём стиле.', tags: ['Второй мозг', 'Твой стиль'], case: 'Тексты пишутся твоим голосом: система помнит, как ты говоришь.' },
-  { name: 'Юрист', color: '#62cfe0', lead: 'Готовит договоры и документы по твоим шаблонам.', tags: ['Шаблоны документов', 'Твои файлы'], case: 'Юридические документы, которые риэлтор не любил составлять, теперь делает AI.' },
-  { name: 'Помощник по заявкам', color: '#a98bff', lead: 'Слушает рабочие чаты и приносит тебе заявки.', tags: ['Telegram-чаты'], case: 'В управленческом учёте в 1С помощник слушает 17 чатов. Новый клиент появился ещё во время потока.' },
+  { name: 'Ассистент в Telegram', color: '#6CC3E6', lead: 'Принимает задачи голосом, ставит встречи и утром сам присылает брифинг.', tags: ['Telegram', 'Почта', 'Календарь'], case: 'Риэлтор Александр Дьяченко ставит встречи и задачи голосовыми, утром получает брифинг.' },
+  { name: 'Маркетолог', color: '#BE98D8', lead: 'Пишет посты и коммерческие предложения твоим голосом по материалам из системы.', tags: ['Второй мозг', 'Твои тексты', 'База клиентов'], case: 'У эксперта черновик КП и пост готовы через час после созвона, остаётся только поправить.' },
+  { name: 'Финансист', color: '#7FCBA6', lead: 'Разбирает расходы и показывает, куда уходят деньги.', tags: ['Выгрузки из банка', 'Таблицы', '1С'], case: 'Владелица салона аренды платьев за вечер нашла 816 000 ₽ в год, которые уходили на рекламу впустую.' },
+  { name: 'Редактор', color: '#F4968F', lead: 'Доводит черновики до готового текста в твоём стиле.', tags: ['Второй мозг', 'Твой стиль'], case: 'Тексты пишутся твоим голосом: система помнит, как ты говоришь.' },
+  { name: 'Юрист', color: '#79A8E0', lead: 'Готовит договоры и документы по твоим шаблонам.', tags: ['Шаблоны документов', 'Твои файлы'], case: 'Юридические документы, которые риэлтор не любил составлять, теперь делает AI.' },
+  { name: 'Помощник по заявкам', color: '#F9C352', lead: 'Слушает рабочие чаты и приносит тебе заявки.', tags: ['Telegram-чаты'], case: 'В управленческом учёте в 1С помощник слушает 17 чатов. Новый клиент появился ещё во время потока.' },
 ];
 
 /* ---------- sheet ---------- */
@@ -649,10 +720,10 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const portrait = () => innerWidth < innerHeight;
 const small = Math.min(innerWidth, innerHeight) < 700 || matchMedia('(pointer: coarse)').matches;
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
 catch { document.documentElement.classList.add('nogl'); document.querySelectorAll('.chap').forEach(c => c.classList.add('on')); throw new Error('no webgl'); }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setClearColor(0x07080d, 1);
+renderer.setClearColor(0x000000, 0);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
 
@@ -679,7 +750,7 @@ geo.setAttribute('aTable', new THREE.BufferAttribute(table, 3));
 geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
 const uni = {
   uT: { value: 0 }, uBrain: { value: 0 }, uTable: { value: 0 }, uPix: { value: renderer.getPixelRatio() }, uSize: { value: small ? 24 : 20 }, uAspect: { value: 1 }, uMouse: { value: new THREE.Vector2(9, 9) },
-  c1: { value: new THREE.Color('#62cfe0') }, c2: { value: new THREE.Color('#a98bff') }, c3: { value: new THREE.Color('#f17cb6') }, c4: { value: new THREE.Color('#ffa35a') }, cGold: { value: new THREE.Color('#e9bf6b') }
+  c1: { value: new THREE.Color('#6CC3E6') }, c2: { value: new THREE.Color('#BE98D8') }, c3: { value: new THREE.Color('#7FCBA6') }, c4: { value: new THREE.Color('#F4968F') }, cGold: { value: new THREE.Color('#F9C352') }
 };
 const points = new THREE.Points(geo, new THREE.ShaderMaterial({
   uniforms: uni, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -782,6 +853,7 @@ addEventListener('keydown', e => {
 });
 
 /* ---------- scroll + render ---------- */
+const glowEl = document.getElementById('glow');
 const stage = document.getElementById('stage'), chaps = [...document.querySelectorAll('.chap')], cue = document.getElementById('cue'), drag_hint = document.getElementById('drag');
 let target = 0, prog = 0;
 const readScroll = () => { const r = stage.getBoundingClientRect(); target = Math.min(1, Math.max(0, -r.top / (stage.offsetHeight - innerHeight))); };
@@ -857,6 +929,7 @@ function frame() {
   drag_hint.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * innerWidth}px, ${(-tmp.y * 0.5 + 0.5) * innerHeight}px) translate(-50%, 0)`;
   drag_hint.style.opacity = !userSpun && pBrain > 0.8 && pTeam < 0.05 ? 1 : 0;
 
+  glowEl.style.opacity = (1 - pBrain * 0.55 - pTable * 0.1).toFixed(3);
   const idx = prog < 0.2 ? 0 : prog < 0.47 ? 1 : prog < 0.75 ? 2 : 3;
   chaps.forEach((c, k) => c.classList.toggle('on', k === idx));
   cue.style.opacity = prog < 0.02 ? 1 : 0;
