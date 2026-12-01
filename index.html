@@ -499,6 +499,9 @@ em.g{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .reel .case p{font-size:15px}
 .reel .case.c1{--c:#3DA7D0}.reel .case.c2{--c:#9A68B4}.reel .case.c3{--c:#5DB68D}.reel .case.c4{--c:#E97B73}
 @media (max-width:760px){.reel>article{width:80vw;max-width:330px}.reelnav{display:none}.reel{gap:12px}}
+.reel .qcard{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:30px 26px 24px;border-radius:28px;background:var(--light-ink);color:#fff}
+.reel .qcard p{margin:0;font:italic 400 22px/1.35 var(--serif);letter-spacing:-.005em}
+.reel .qcard span{font:500 12px/1.4 var(--mono);letter-spacing:.02em;color:rgba(255,255,255,.6)}
 @media (hover:hover) and (pointer:fine){.reel,.polas{cursor:grab}}
 .reel.dragging,.polas.dragging,.chats.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none;-webkit-user-select:none}
 .dragging .vbtn,.dragging .vbar{cursor:grabbing}
@@ -615,7 +618,7 @@ else if(/android/i.test(u))h.classList.add('android','touch');})(document.docume
 <section class="sec light cases" id="cases">
   <div class="wrap">
     <div class="eyebrow rv">Кейсы и голоса</div><h2 class="rv">Что получилось у&nbsp;<em class="g">выпускников</em>.</h2>
-    <div class="reelbar rv"><p class="reelcount">28 историй выпускников. Листай</p><div class="reelnav"><button type="button" class="rbtn" data-d="-1" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="rbtn" data-d="1" aria-label="Дальше"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    <div class="reelbar rv"><p class="reelcount">29 историй выпускников. Листай</p><div class="reelnav"><button type="button" class="rbtn" data-d="-1" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="rbtn" data-d="1" aria-label="Дальше"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
   </div>
   <div class="reel rv" id="reel" tabindex="0" aria-label="Истории и голоса выпускников">
       <article class="case c1"><b>816 000 ₽</b><p>в год нашла за один вечер аудита: столько уходило на рекламу впустую. И пересчитала цель года: с 11 до 22 млн ₽.</p><span>Марианна Рассказчикова · салон аренды платьев · Поток 2</span></article>
@@ -654,6 +657,7 @@ else if(/android/i.test(u))h.classList.add('android','touch');})(document.docume
       <article class="case c2"><b>0 ₽</b><p>подрядчикам и разработчикам за месяц. Нужные инструменты собирает сама за вечер.</p><span>Ригина Гордеева · агентство недвижимости «безФильтров» · Поток 3</span></article>
       <article class="case c3"><b>6 двойников</b><p>реальных топ-менеджеров в его AI-совете. Совет собирается за 3 минуты вместо 20.</p><span>Олег · собственник ИТ-бизнеса · Поток 2</span></article>
       <article class="case c4"><b>17 чатов</b><p>слушает помощник и приносит заявки. Новый клиент появился ещё во время потока.</p><span>Елена Тюрина · управленческий учёт в 1С · Поток 2</span></article>
+      <article class="qcard"><p>«Система структурировала компанию сама. Я только задавал вопросы. Такого не ожидал.»</p><span>Алексей · IT-фаундер · Поток 1</span></article>
       <article class="case c1"><b>45% и 3%</b><p>Бот присылает показатели отдела продаж: из тёплых заявок до сделки доходят 45%, из рекламы 3%. Теперь решения по цифрам.</p><span>Арина Николаева · агентство недвижимости · Поток 5</span></article>
       <article class="case c2"><b>1 день</b><p>вместо 2–4 недель на аудит отдела продаж. Все 13 её выводов система подтвердила данными.</p><span>Любовь Бабикова · аудит отделов продаж · Поток 5</span></article>
       <article class="case c3"><b>25 специалистов</b><p>в AI-команде с оркестратором и автономными контурами. Он спит, система работает.</p><span>Роман Швецов · предприниматель · Поток 2</span></article>
